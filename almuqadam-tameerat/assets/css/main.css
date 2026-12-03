@@ -127,6 +127,36 @@ button {
   color: var(--text-light);
 }
 
+/* Lightweight GPU Reveal-Up (IntersectionObserver driven — zero ScrollTrigger overhead) */
+body.js-anim .reveal-up {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.55s ease, transform 0.55s var(--ease-out-expo);
+}
+
+body.js-anim .reveal-up.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.js-anim .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Paint & Layout Containment on Non-Sticky Sections */
+.clients-strip,
+.about-section,
+.fleet-section,
+.process-section,
+.cta-banner,
+.site-footer {
+  contain: layout paint style;
+}
+
 /* ==================== SCROLL PROGRESS ==================== */
 .scroll-progress {
   position: fixed;
@@ -1048,13 +1078,13 @@ button {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transform: scale(1.05);
-  transition: opacity 0.45s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
 }
 
 .service-preview-img.is-visible {
   opacity: 1;
-  transform: scale(1);
+  visibility: visible;
 }
 
 .service-preview-caption {
@@ -1191,8 +1221,8 @@ button {
   background: var(--bg-dark);
   color: var(--text-light);
   min-height: 430px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 22px 48px rgba(14, 14, 16, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 14px rgba(14, 14, 16, 0.14);
 }
 
 @media (min-width: 960px) {
@@ -1200,7 +1230,6 @@ button {
     position: sticky;
     top: calc(5.8rem + var(--stack-index, 0) * 22px);
     transform-origin: top center;
-    will-change: transform;
   }
 
   .projects-stack-wrap:not(.is-filtered) {
@@ -1349,7 +1378,11 @@ button {
   letter-spacing: 0.02em;
   text-transform: uppercase;
   animation: amtKineticTicker 26s linear infinite;
-  will-change: transform;
+  animation-play-state: paused;
+}
+
+.kinetic-banner.is-inview .kinetic-row {
+  animation-play-state: running;
 }
 
 @keyframes amtKineticTicker {

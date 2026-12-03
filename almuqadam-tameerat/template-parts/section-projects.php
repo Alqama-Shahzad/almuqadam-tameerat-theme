@@ -129,7 +129,7 @@ $total_projects = count( amt_get_projects_for_js() );
 						</div>
 					</div>
 					<a href="<?php echo esc_url( $card['url'] ); ?>" class="project-card-media">
-						<img src="<?php echo esc_url( $card['image'] ); ?>" alt="<?php echo esc_attr( $card['title'] ); ?>" loading="lazy" />
+						<img src="<?php echo esc_url( $card['image'] ); ?>" alt="<?php echo esc_attr( $card['title'] ); ?>" loading="lazy" decoding="async" />
 					</a>
 				</article>
 			<?php endforeach; ?>

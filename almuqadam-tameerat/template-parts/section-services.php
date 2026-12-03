@@ -72,6 +72,8 @@ $service_icons = array(
 							alt="<?php echo esc_attr( amt_get_option( "service_{$i}_title" ) ); ?>"
 							class="service-preview-img <?php echo 1 === $i ? 'is-visible' : ''; ?>"
 							data-preview="<?php echo esc_attr( $idx ); ?>"
+							loading="lazy"
+							decoding="async"
 						/>
 					<?php endfor; ?>
 					<div class="service-preview-caption">

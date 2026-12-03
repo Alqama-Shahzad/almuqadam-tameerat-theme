@@ -17,14 +17,16 @@
   // -------------------- LIGHTWEIGHT LENIS SMOOTH SCROLL (DESKTOP ONLY) --------------------
   let lenis = null;
   const smoothScrollEnabled = FEATURES.smoothScroll !== false;
+  const hasStackSection = Boolean(document.querySelector('#projects-grid.projects-stack-wrap'));
+
   if (smoothScrollEnabled && !prefersReducedMotion && !isTouchDevice && typeof Lenis !== 'undefined') {
     lenis = new Lenis({
-      lerp: 0.12,
+      lerp: 0.14,
       smoothWheel: true,
       wheelMultiplier: 1.0
     });
 
-    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    if (hasStackSection && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add((time) => {
         lenis.raf(time * 1000);
@@ -56,26 +58,35 @@
     });
   });
 
-  // -------------------- HEADER HIDE ON SCROLL DOWN (PASSIVE & THROTTLED) --------------------
+  // -------------------- HEADER AUTO-HIDE + SCROLL PROGRESS BAR (SINGLE PASSIVE RAF) --------------------
   const siteHeader = document.getElementById('site-header');
+  const progressBar = document.querySelector('.scroll-progress-bar');
   let lastScrollY = window.scrollY;
   let scrollTicking = false;
+
+  function updateScrollUI() {
+    const currentY = window.scrollY;
+    if (currentY > 150 && currentY > lastScrollY + 4) {
+      siteHeader?.classList.add('is-hidden');
+    } else if (currentY < lastScrollY - 4 || currentY <= 150) {
+      siteHeader?.classList.remove('is-hidden');
+    }
+    lastScrollY = currentY;
+
+    if (progressBar) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, currentY / maxScroll));
+      progressBar.style.transform = `scaleX(${ratio})`;
+    }
+    scrollTicking = false;
+  }
 
   window.addEventListener(
     'scroll',
     () => {
       if (scrollTicking) return;
       scrollTicking = true;
-      requestAnimationFrame(() => {
-        const currentY = window.scrollY;
-        if (currentY > 150 && currentY > lastScrollY + 4) {
-          siteHeader?.classList.add('is-hidden');
-        } else if (currentY < lastScrollY - 4 || currentY <= 150) {
-          siteHeader?.classList.remove('is-hidden');
-        }
-        lastScrollY = currentY;
-        scrollTicking = false;
-      });
+      requestAnimationFrame(updateScrollUI);
     },
     { passive: true }
   );
@@ -100,7 +111,85 @@
     document.body.classList.toggle('is-locked', Boolean(isOpen));
   });
 
-  // -------------------- GPU-COMPOSITED GSAP ANIMATIONS + STACKED PROJECT CARDS --------------------
+  // -------------------- ZERO-LAG INTERSECTION OBSERVERS (REVEALS, COUNTERS, TICKER) --------------------
+  function animateCounter(el) {
+    const target = Number(el.dataset.count);
+    if (Number.isNaN(target)) return;
+    const suffix = el.dataset.suffix || '';
+    const pad = el.textContent.trim().startsWith('0') ? 2 : 0;
+    const duration = 900;
+    const start = performance.now();
+
+    function step(now) {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const rounded = Math.round(target * eased);
+      const formatted = pad ? String(rounded).padStart(pad, '0') : String(rounded);
+      el.textContent = formatted + suffix;
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function initObservers() {
+    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    document.body.classList.add('js-anim');
+
+    // 1. Reveal-Up Elements (Zero ScrollTrigger overhead!)
+    const revealEls = document.querySelectorAll('.reveal-up');
+    if (revealEls.length) {
+      const revealIO = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              revealIO.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: '0px 0px -6% 0px', threshold: 0.05 }
+      );
+      revealEls.forEach((el) => revealIO.observe(el));
+    }
+
+    // 2. KPI Number Counters
+    const countEls = document.querySelectorAll('[data-count]');
+    if (countEls.length) {
+      const countIO = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              countIO.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      countEls.forEach((el) => countIO.observe(el));
+    }
+
+    // 3. Pause Kinetic Banner Animation When Off-Screen
+    const kineticBanner = document.querySelector('.kinetic-banner');
+    if (kineticBanner) {
+      const tickerIO = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            kineticBanner.classList.toggle('is-inview', entry.isIntersecting);
+          });
+        },
+        { rootMargin: '120px 0px' }
+      );
+      tickerIO.observe(kineticBanner);
+    }
+  }
+
+  // -------------------- GPU-ONLY GSAP (HERO ENTRANCE + 3 STACKED PROJECT CARDS) --------------------
   let stackMatchMedia = null;
 
   function setupStackedProjectCards() {
@@ -129,15 +218,14 @@
         if (!nextCard) return;
 
         gsap.to(card, {
-          scale: 0.94,
-          opacity: 0.82,
+          scale: 0.96,
           ease: 'none',
           force3D: true,
           scrollTrigger: {
             trigger: nextCard,
-            start: 'top 82%',
-            end: 'top 22%',
-            scrub: true
+            start: 'top 80%',
+            end: 'top 24%',
+            scrub: 0.25
           }
         });
       });
@@ -145,99 +233,45 @@
   }
 
   function initAnimations() {
-    if (prefersReducedMotion || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+    initObservers();
+
+    if (prefersReducedMotion || typeof gsap === 'undefined') {
       return;
     }
 
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.config({ ignoreMobileResize: true });
-
-    // Scroll progress bar (pure GPU scaleX)
-    const progressBar = document.querySelector('.scroll-progress-bar');
-    if (progressBar) {
-      gsap.to(progressBar, {
-        scaleX: 1,
-        ease: 'none',
-        force3D: true,
-        scrollTrigger: {
-          trigger: document.body,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 0.15
-        }
-      });
+    if (typeof ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+      ScrollTrigger.config({ ignoreMobileResize: true });
     }
 
-    // Hero Entrance
+    // Hero Entrance Timeline (runs once on load)
     const heroLines = document.querySelectorAll('.hero-title .line-inner');
     const heroFades = document.querySelectorAll('.hero-fade');
     if (heroLines.length) {
       const tl = gsap.timeline();
       tl.from(heroLines, {
         yPercent: 100,
-        duration: 0.78,
+        duration: 0.72,
         stagger: 0.08,
         ease: 'expo.out',
-        force3D: true
+        force3D: true,
+        clearProps: 'transform'
       }).from(
         heroFades,
         {
-          y: 18,
+          y: 16,
           opacity: 0,
-          duration: 0.6,
+          duration: 0.55,
           stagger: 0.05,
-          ease: 'power3.out',
-          force3D: true
+          ease: 'power2.out',
+          force3D: true,
+          clearProps: 'transform,opacity'
         },
-        '-=0.45'
+        '-=0.4'
       );
     }
 
-    // Lightweight GPU-only Reveal-Up
-    document.querySelectorAll('.reveal-up').forEach((el) => {
-      gsap.from(el, {
-        y: 22,
-        opacity: 0,
-        duration: 0.65,
-        ease: 'power2.out',
-        force3D: true,
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 90%',
-          once: true
-        }
-      });
-    });
-
-    // Animated KPI Counters
-    document.querySelectorAll('[data-count]').forEach((numEl) => {
-      const target = Number(numEl.dataset.count);
-      if (Number.isNaN(target)) return;
-      const suffix = numEl.dataset.suffix || '';
-      const pad = numEl.textContent.trim().startsWith('0') ? 2 : 0;
-      const obj = { val: 0 };
-
-      ScrollTrigger.create({
-        trigger: numEl,
-        start: 'top 92%',
-        once: true,
-        onEnter: () => {
-          gsap.to(obj, {
-            val: target,
-            duration: 1.1,
-            ease: 'power2.out',
-            onUpdate: () => {
-              const rounded = Math.round(obj.val);
-              const formatted = pad ? String(rounded).padStart(pad, '0') : String(rounded);
-              numEl.textContent = formatted + suffix;
-            }
-          });
-        }
-      });
-    });
-
-    // Homepage Stacked Project Cards
+    // Homepage Stacked Project Cards (ONLY 3 lightweight GPU triggers total)
     setupStackedProjectCards();
   }
 
