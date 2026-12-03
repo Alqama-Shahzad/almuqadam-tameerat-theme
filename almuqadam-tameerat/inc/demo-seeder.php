@@ -230,7 +230,12 @@ function amt_import_bundled_image( $relative_path ) {
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	require_once ABSPATH . 'wp-admin/includes/media.php';
 
-	$upload = wp_upload_bits( $filename, null, file_get_contents( $source ) );
+	$contents = file_get_contents( $source );
+	if ( false === $contents ) {
+		return 0;
+	}
+
+	$upload = wp_upload_bits( $filename, null, $contents );
 	if ( ! empty( $upload['error'] ) ) {
 		return 0;
 	}
@@ -281,6 +286,10 @@ function amt_run_demo_seeder_action() {
 		wp_die( esc_html__( 'Unauthorized action.', 'almuqadam-tameerat' ) );
 	}
 	check_admin_referer( 'amt_demo_seeder_nonce', 'amt_seeder_nonce' );
+
+	if ( function_exists( 'set_time_limit' ) ) {
+		@set_time_limit( 120 );
+	}
 
 	// Ensure CPTs & taxonomies are registered
 	amt_register_post_types_and_taxonomies();

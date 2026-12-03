@@ -54,7 +54,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					array(
 						'theme_location' => 'primary',
 						'container'      => false,
-						'items_wrap'     => '%3$s',
+						'menu_class'     => 'desktop-nav-list',
 						'depth'          => 1,
 						'fallback_cb'    => false,
 					)

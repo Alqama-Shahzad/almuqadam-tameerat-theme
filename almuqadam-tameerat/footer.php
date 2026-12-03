@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$phone     = amt_get_option( 'office_phone' );
+$phone     = (string) amt_get_option( 'office_phone' );
 $phone_tel = preg_replace( '/[^0-9+]/', '', $phone );
 $email     = amt_get_option( 'office_email' );
 $hr_email  = amt_get_option( 'hr_email' );
@@ -47,7 +47,7 @@ $linkedin  = amt_get_option( 'linkedin_url' );
 						array(
 							'theme_location' => 'footer',
 							'container'      => false,
-							'items_wrap'     => '%3$s',
+							'menu_class'     => 'footer-nav-list',
 							'depth'          => 1,
 							'fallback_cb'    => false,
 						)
@@ -125,8 +125,8 @@ $linkedin  = amt_get_option( 'linkedin_url' );
 
 <?php
 if ( amt_is_feature_enabled( 'enable_whatsapp' ) ) :
-	$wa_num = preg_replace( '/[^0-9]/', '', amt_get_option( 'whatsapp_number' ) );
-	$wa_msg = rawurlencode( amt_get_option( 'whatsapp_message' ) );
+	$wa_num = preg_replace( '/[^0-9]/', '', (string) amt_get_option( 'whatsapp_number' ) );
+	$wa_msg = rawurlencode( (string) amt_get_option( 'whatsapp_message' ) );
 	$wa_hrs = amt_get_option( 'office_hours' );
 	if ( $wa_num ) :
 		?>

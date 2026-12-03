@@ -7,7 +7,7 @@
 
 get_header();
 
-$phone        = amt_get_option( 'office_phone' );
+$phone        = (string) amt_get_option( 'office_phone' );
 $phone_tel    = preg_replace( '/[^0-9+]/', '', $phone );
 $email        = amt_get_option( 'office_email' );
 $hr_email     = amt_get_option( 'hr_email' );

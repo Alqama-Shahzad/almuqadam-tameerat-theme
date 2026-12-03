@@ -176,6 +176,9 @@ function amt_export_inquiries_csv_handler() {
 	);
 
 	$filename = 'almuqadam-inquiries-' . gmdate( 'Y-m-d' ) . '.csv';
+	if ( ob_get_length() ) {
+		ob_end_clean();
+	}
 	header( 'Content-Type: text/csv; charset=utf-8' );
 	header( 'Content-Disposition: attachment; filename=' . $filename );
 

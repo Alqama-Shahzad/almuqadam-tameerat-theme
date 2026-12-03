@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$phone         = amt_get_option( 'office_phone' );
+$phone         = (string) amt_get_option( 'office_phone' );
 $phone_tel     = preg_replace( '/[^0-9+]/', '', $phone );
 $email         = amt_get_option( 'office_email' );
 $desk_tags     = amt_parse_csv_tags( amt_get_option( 'cta_desk_tags' ) );

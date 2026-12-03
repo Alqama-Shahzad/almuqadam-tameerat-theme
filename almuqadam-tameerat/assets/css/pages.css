@@ -20,6 +20,24 @@ body.admin-bar .scroll-progress {
   }
 }
 
+.desktop-nav-list {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 .desktop-nav li,
 .footer-col li {
   list-style: none;

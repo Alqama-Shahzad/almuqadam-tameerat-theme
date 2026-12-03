@@ -153,6 +153,15 @@ function amt_register_post_types_and_taxonomies() {
 add_action( 'init', 'amt_register_post_types_and_taxonomies' );
 
 /**
+ * Flush rewrite rules automatically on theme activation so /project/* URLs work immediately.
+ */
+function amt_activate_theme_rewrites() {
+	amt_register_post_types_and_taxonomies();
+	flush_rewrite_rules();
+}
+add_action( 'after_switch_theme', 'amt_activate_theme_rewrites' );
+
+/**
  * Custom Admin Columns for Projects & Inquiries
  */
 function amt_project_admin_columns( $columns ) {

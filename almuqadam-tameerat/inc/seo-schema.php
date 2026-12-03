@@ -17,9 +17,15 @@ function amt_output_seo_head() {
 
 	$og_desc = amt_get_option( 'hero_subtitle' );
 	if ( is_singular() && ! is_front_page() ) {
-		$excerpt = get_the_excerpt();
-		if ( $excerpt ) {
-			$og_desc = wp_strip_all_tags( $excerpt );
+		$queried_id = get_queried_object_id();
+		$post_obj   = $queried_id ? get_post( $queried_id ) : null;
+		if ( $post_obj ) {
+			$raw_text = has_excerpt( $post_obj )
+				? $post_obj->post_excerpt
+				: wp_strip_all_tags( strip_shortcodes( (string) $post_obj->post_content ) );
+			if ( trim( (string) $raw_text ) !== '' ) {
+				$og_desc = $raw_text;
+			}
 		}
 	}
 
