@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AMT_THEME_VERSION', '1.2.0' );
+define( 'AMT_THEME_VERSION', '1.2.1' );
 define( 'AMT_THEME_DIR', get_template_directory() );
 define( 'AMT_THEME_URI', get_template_directory_uri() );
 

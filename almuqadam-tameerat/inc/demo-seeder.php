@@ -12,126 +12,152 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Canonical 13 Client Projects Dataset (also used as graceful fallback before seeding).
+ * Canonical 13 Real Client Projects Dataset with exact original client photography.
  */
 function amt_get_seed_projects_data() {
 	return array(
 		array(
-			'name'     => 'Construction of PAFWA Skills Development Centre (PSDC)',
-			'location' => 'Sector E-9, Islamabad',
-			'category' => 'Buildings',
-			'specs'    => 'Turnkey Civil, Institutional',
-			'featured' => true,
-			'image'    => 'project-institutional.jpg',
-			'summary'  => 'Full civil construction, architectural finishing, and MEP integration for a dedicated vocational and community development facility in Sector E-9, Islamabad.',
+			'name'      => 'Construction of PAFWA Skills Development Centre (PSDC) in E-9, Islamabad',
+			'old_title' => 'Construction of PAFWA Skills Development Centre (PSDC)',
+			'location'  => 'Sector E-9, Islamabad',
+			'category'  => 'Buildings',
+			'specs'     => 'Turnkey Civil, Institutional',
+			'featured'  => true,
+			'image'     => 'projects/p01-1.jpg',
+			'gallery'   => array( 'projects/p01-1.jpg', 'projects/p01-2.jpg', 'projects/p01-3.jpg', 'projects/p01-4.jpg' ),
+			'summary'   => 'Full civil construction, architectural finishing, and MEP integration for the PAFWA Skills Development Centre (PSDC) in Sector E-9, Islamabad.',
 		),
 		array(
-			'name'     => 'Construction of Roads in Residential Colony of Westridge',
-			'location' => 'Westridge, Rawalpindi',
-			'category' => 'Roads & Civil',
-			'specs'    => 'Premix Surfacing, Heavy Compaction',
-			'featured' => true,
-			'image'    => 'project-infrastructure.jpg',
-			'summary'  => 'Heavy earthwork, sub-base compaction, and machine-laid premix asphalt road network constructed across Westridge Residential Colony, Rawalpindi.',
+			'name'      => 'Construction of Roads in Residential Colony of Westridge, Rawalpindi',
+			'old_title' => 'Construction of Roads in Residential Colony of Westridge',
+			'location'  => 'Westridge, Rawalpindi',
+			'category'  => 'Roads & Civil',
+			'specs'     => 'Premix Surfacing, Heavy Compaction',
+			'featured'  => true,
+			'image'     => 'projects/p02-1.jpg',
+			'gallery'   => array( 'projects/p02-1.jpg', 'projects/p02-2.jpg' ),
+			'summary'   => 'Heavy earthwork, sub-base compaction, and machine-laid premix asphalt road network constructed across Westridge Residential Colony, Rawalpindi.',
 		),
 		array(
-			'name'     => 'Construction of 192-Men Barrack',
-			'location' => 'Chaklala Garrison, Rawalpindi',
-			'category' => 'Buildings',
-			'specs'    => 'Defense Spec, RCC Structure',
-			'featured' => true,
-			'image'    => 'tower-crane-site.jpg',
-			'summary'  => 'High-capacity reinforced concrete barrack accommodation delivered to defense engineering specifications at Chaklala Garrison, Rawalpindi.',
+			'name'      => 'Laying of Premix Roads in Office Area E-9, Islamabad',
+			'old_title' => 'Laying of Premix Roads in Office Area E-9',
+			'location'  => 'Sector E-9, Islamabad',
+			'category'  => 'Roads & Civil',
+			'specs'     => 'Premix Asphalt, Road Marking',
+			'featured'  => false,
+			'image'     => 'projects/p03-1.jpg',
+			'gallery'   => array( 'projects/p03-1.jpg', 'projects/p03-2.jpg', 'projects/p03-3.jpg' ),
+			'summary'   => 'Precision machine-laid premix asphalt surfacing and curb work throughout the office zone in Sector E-9, Islamabad.',
 		),
 		array(
-			'name'     => 'Construction of 100,000 Gallons Water Tank',
-			'location' => 'EME College, Rawalpindi',
-			'category' => 'Water & Power',
-			'specs'    => '100K Gal Reservoir, Waterproofed RCC',
-			'featured' => true,
-			'image'    => 'excavator-site.jpg',
-			'summary'  => 'Engineered 100,000-gallon RCC water storage tank and allied hydraulic connections serving EME College, Rawalpindi.',
+			'name'      => 'Laying of Premix Roads in Residential Area E-9, Islamabad',
+			'old_title' => 'Laying of Premix Roads in Residential Area E-9',
+			'location'  => 'Sector E-9, Islamabad',
+			'category'  => 'Roads & Civil',
+			'specs'     => 'Premix Asphalt, Colony Access',
+			'featured'  => false,
+			'image'     => 'projects/p04-1.jpg',
+			'gallery'   => array( 'projects/p04-1.jpg', 'projects/p04-2.jpg', 'projects/p04-3.jpg', 'projects/p04-4.jpg' ),
+			'summary'   => 'Complete resurfacing and sub-base strengthening of residential sector roadways in Sector E-9, Islamabad.',
 		),
 		array(
-			'name'     => 'Laying of Premix Roads in Office Area E-9',
-			'location' => 'Sector E-9, Islamabad',
-			'category' => 'Roads & Civil',
-			'specs'    => 'Premix Asphalt, Road Marking',
-			'featured' => false,
-			'image'    => 'project-infrastructure.jpg',
-			'summary'  => 'Precision machine-laid premix asphalt surfacing and curb work throughout the office zone in Sector E-9, Islamabad.',
+			'name'      => 'Laying of Premix Roads in Javed Sultan Shaheed Colony, Rawalpindi',
+			'old_title' => 'Laying of Premix Roads in Javed Sultan Shaheed Colony',
+			'location'  => 'Rawalpindi',
+			'category'  => 'Roads & Civil',
+			'specs'     => 'Colony Network, Compaction',
+			'featured'  => false,
+			'image'     => 'projects/p05-1.jpg',
+			'gallery'   => array( 'projects/p05-1.jpg', 'projects/p05-2.jpg', 'projects/p05-3.jpg', 'projects/p05-4.jpg' ),
+			'summary'   => 'Durable asphalt premix road network engineered for residential traffic in Javed Sultan Shaheed Colony, Rawalpindi.',
 		),
 		array(
-			'name'     => 'Laying of Premix Roads in Residential Area E-9',
-			'location' => 'Sector E-9, Islamabad',
-			'category' => 'Roads & Civil',
-			'specs'    => 'Premix Asphalt, Colony Access',
-			'featured' => false,
-			'image'    => 'project-infrastructure.jpg',
-			'summary'  => 'Complete resurfacing and sub-base strengthening of residential sector roadways in E-9, Islamabad.',
+			'name'      => 'Laying of 3KM, 4" GI Pipe Line in Murree',
+			'old_title' => 'Laying of 3KM, 4" GI Pipe Line',
+			'location'  => 'Murree',
+			'category'  => 'Water & Power',
+			'specs'     => '3KM GI Line, Mountain Terrain',
+			'featured'  => false,
+			'image'     => 'projects/p06-1.jpg',
+			'gallery'   => array( 'projects/p06-1.jpg', 'projects/p06-2.jpg', 'projects/p06-3.jpg', 'projects/p06-4.jpg' ),
+			'summary'   => 'Excavation, trenching, and pressure-tested installation of 3 kilometers of 4-inch galvanized iron water supply pipeline in Murree.',
 		),
 		array(
-			'name'     => 'Laying of Premix Roads in Javed Sultan Shaheed Colony',
-			'location' => 'Rawalpindi',
-			'category' => 'Roads & Civil',
-			'specs'    => 'Colony Network, Compaction',
-			'featured' => false,
-			'image'    => 'project-infrastructure.jpg',
-			'summary'  => 'Durable asphalt premix road network engineered for residential traffic in Javed Sultan Shaheed Colony, Rawalpindi.',
+			'name'      => 'Laying of 4KM, 8" HDPE Water Supply Pipe in Rawalpindi',
+			'old_title' => 'Laying of 4KM, 8" HDPE Water Supply Pipe',
+			'location'  => 'Rawalpindi',
+			'category'  => 'Water & Power',
+			'specs'     => '4KM HDPE Line, Pressure Tested',
+			'featured'  => false,
+			'image'     => 'projects/p07-1.jpg',
+			'gallery'   => array( 'projects/p07-1.jpg', 'projects/p07-2.jpg', 'projects/p07-3.jpg' ),
+			'summary'   => '4-kilometer high-density polyethylene (8-inch) municipal water supply main laid and commissioned in Rawalpindi.',
 		),
 		array(
-			'name'     => 'Laying of 3KM, 4" GI Pipe Line',
-			'location' => 'Murree',
-			'category' => 'Water & Power',
-			'specs'    => '3KM GI Line, Mountain Terrain',
-			'featured' => false,
-			'image'    => 'excavator-site.jpg',
-			'summary'  => 'Excavation, trenching, and pressure-tested installation of 3 kilometers of 4-inch galvanized iron water supply pipeline in Murree.',
+			'name'      => 'Construction of 100,000 Gallons Water Tank in EME College, Rawalpindi',
+			'old_title' => 'Construction of 100,000 Gallons Water Tank',
+			'location'  => 'EME College, Rawalpindi',
+			'category'  => 'Water & Power',
+			'specs'     => '100K Gal Reservoir, Waterproofed RCC',
+			'featured'  => true,
+			'image'     => 'projects/p08-1.jpg',
+			'gallery'   => array( 'projects/p08-1.jpg', 'projects/p08-2.jpg' ),
+			'summary'   => 'Engineered 100,000-gallon RCC water storage tank and allied hydraulic connections serving EME College, Rawalpindi.',
 		),
 		array(
-			'name'     => 'Laying of 4KM, 8" HDPE Water Supply Pipe',
-			'location' => 'Rawalpindi',
-			'category' => 'Water & Power',
-			'specs'    => '4KM HDPE Line, Pressure Tested',
-			'featured' => false,
-			'image'    => 'excavator-site.jpg',
-			'summary'  => '4-kilometer high-density polyethylene (8-inch) municipal water supply main laid and commissioned in Rawalpindi.',
+			'name'      => 'Installation of Water Supply Pumps (40HP) at Various Locations in Rawalpindi',
+			'old_title' => 'Installation of Water Supply Pumps (40HP) at Various Locations',
+			'location'  => 'Rawalpindi',
+			'category'  => 'Water & Power',
+			'specs'     => '40HP Pumping, Electro-Mechanical',
+			'featured'  => false,
+			'image'     => 'projects/p09-1.jpg',
+			'gallery'   => array( 'projects/p09-1.jpg' ),
+			'summary'   => 'Supply, electro-mechanical installation, and commissioning of heavy-duty 40HP water supply pumping units across Rawalpindi.',
 		),
 		array(
-			'name'     => 'Installation of Water Supply Pumps (40HP) at Various Locations',
-			'location' => 'Rawalpindi',
-			'category' => 'Water & Power',
-			'specs'    => '40HP Pumping, Electro-Mechanical',
-			'featured' => false,
-			'image'    => 'excavator-site.jpg',
-			'summary'  => 'Supply, electro-mechanical installation, and commissioning of heavy-duty 40HP water supply pumping units across Rawalpindi.',
+			'name'      => 'Construction of 02 × MOQs at Sialkot',
+			'old_title' => 'Construction of 02 × Married Officers Quarters (MOQs)',
+			'location'  => 'Sialkot',
+			'category'  => 'Buildings',
+			'specs'     => 'Defense Housing, Turnkey Finishes',
+			'featured'  => false,
+			'image'     => 'projects/p10-1.jpg',
+			'gallery'   => array( 'projects/p10-1.jpg', 'projects/p10-2.jpg', 'projects/p10-3.jpg' ),
+			'summary'   => 'Turnkey residential construction of two Married Officers Quarters (MOQs) delivered to defense housing standards in Sialkot.',
 		),
 		array(
-			'name'     => 'Construction of 02 × Married Officers Quarters (MOQs)',
-			'location' => 'Sialkot',
-			'category' => 'Buildings',
-			'specs'    => 'Defense Housing, Turnkey Finishes',
-			'featured' => false,
-			'image'    => 'project-institutional.jpg',
-			'summary'  => 'Turnkey residential construction of two Married Officers Quarters (MOQs) delivered to defense housing standards in Sialkot.',
+			'name'      => 'Improvement & Replacement of HT Cable in E-9, Islamabad',
+			'old_title' => 'Improvement & Replacement of HT Cable',
+			'location'  => 'Sector E-9, Islamabad',
+			'category'  => 'Water & Power',
+			'specs'     => 'HT Cabling, Electrical Safety',
+			'featured'  => false,
+			'image'     => 'projects/p11-1.jpg',
+			'gallery'   => array( 'projects/p11-1.jpg', 'projects/p11-2.jpg', 'projects/p11-3.jpg' ),
+			'summary'   => 'Upgradation, trenching, and safe replacement of High-Tension (HT) underground power distribution cables in Sector E-9, Islamabad.',
 		),
 		array(
-			'name'     => 'Improvement & Replacement of HT Cable',
-			'location' => 'Sector E-9, Islamabad',
-			'category' => 'Water & Power',
-			'specs'    => 'HT Cabling, Electrical Safety',
-			'featured' => false,
-			'image'    => 'excavator-site.jpg',
-			'summary'  => 'Upgradation, trenching, and safe replacement of High-Tension (HT) underground power distribution cables in Sector E-9, Islamabad.',
+			'name'      => 'Construction of 192 Men Barrack Chaklala Garrison, Rawalpindi',
+			'old_title' => 'Construction of 192-Men Barrack',
+			'location'  => 'Chaklala Garrison, Rawalpindi',
+			'category'  => 'Buildings',
+			'specs'     => 'Defense Spec, RCC Structure',
+			'featured'  => true,
+			'image'     => 'projects/p12-1.jpg',
+			'gallery'   => array( 'projects/p12-1.jpg', 'projects/p12-2.jpg' ),
+			'summary'   => 'High-capacity reinforced concrete barrack accommodation delivered to defense engineering specifications at Chaklala Garrison, Rawalpindi.',
 		),
 		array(
-			'name'     => 'Construction of Girls Hostel',
-			'location' => 'Sector E-9, Islamabad',
-			'category' => 'Buildings',
-			'specs'    => 'Institutional, Multi-Story RCC',
-			'featured' => false,
-			'image'    => 'tower-crane-site.jpg',
-			'summary'  => 'Modern multi-story residential hostel facility constructed with complete civil, plumbing, and electrical systems in Sector E-9, Islamabad.',
+			'name'      => 'Construction of Girls Hostel in E-9, Islamabad',
+			'old_title' => 'Construction of Girls Hostel',
+			'location'  => 'Sector E-9, Islamabad',
+			'category'  => 'Buildings',
+			'specs'     => 'Institutional, Multi-Story RCC',
+			'featured'  => false,
+			'image'     => 'projects/p13-1.jpg',
+			'gallery'   => array( 'projects/p13-1.jpg', 'projects/p13-2.jpg', 'projects/p13-3.jpg' ),
+			'summary'   => 'Modern multi-story residential hostel facility constructed with complete civil, plumbing, and electrical systems in Sector E-9, Islamabad.',
 		),
 	);
 }
@@ -294,9 +320,21 @@ function amt_run_demo_seeder_action() {
 	// Ensure CPTs & taxonomies are registered
 	amt_register_post_types_and_taxonomies();
 
-	// 1. Seed 13 Projects
+	// 1. Seed / Update all 13 Real Client Projects with Exact Original Client Photos
 	foreach ( amt_get_seed_projects_data() as $idx => $proj ) {
 		$pid = amt_find_post_by_title( $proj['name'], 'amt_project' );
+		if ( ! $pid && ! empty( $proj['old_title'] ) ) {
+			$pid = amt_find_post_by_title( $proj['old_title'], 'amt_project' );
+			if ( $pid ) {
+				wp_update_post(
+					array(
+						'ID'         => $pid,
+						'post_title' => $proj['name'],
+						'menu_order' => $idx + 1,
+					)
+				);
+			}
+		}
 		if ( ! $pid ) {
 			$pid = wp_insert_post(
 				array(
@@ -314,21 +352,16 @@ function amt_run_demo_seeder_action() {
 			update_post_meta( $pid, '_amt_project_specs', $proj['specs'] );
 			update_post_meta( $pid, '_amt_project_featured', $proj['featured'] ? '1' : '0' );
 			wp_set_object_terms( $pid, array( $proj['category'] ), 'amt_project_cat' );
+
 			$thumb_id = amt_import_bundled_image( $proj['image'] );
 			if ( $thumb_id ) {
 				set_post_thumbnail( $pid, $thumb_id );
 			}
-			// Seed multi-image gallery on all projects so /projects/ card sliders work out of the box
-			$g_pool = array();
-			if ( 'Buildings' === $proj['category'] ) {
-				$g_pool = array( 'project-institutional.jpg', 'tower-crane-site.jpg', 'hero-construction.jpg' );
-			} elseif ( 'Roads & Civil' === $proj['category'] ) {
-				$g_pool = array( 'project-infrastructure.jpg', 'equipment/equip-roller.jpg', 'equipment/equip-dozer.jpg' );
-			} else {
-				$g_pool = array( 'excavator-site.jpg', 'equipment/equip-loader.jpg', 'project-infrastructure.jpg' );
-			}
-			$gallery_ids = array();
-			foreach ( $g_pool as $g_file ) {
+
+			// Import exact original client gallery photos for every project
+			$gallery_files = ! empty( $proj['gallery'] ) ? $proj['gallery'] : array( $proj['image'] );
+			$gallery_ids   = array();
+			foreach ( $gallery_files as $g_file ) {
 				$gid = amt_import_bundled_image( $g_file );
 				if ( $gid ) {
 					$gallery_ids[] = $gid;
@@ -337,15 +370,13 @@ function amt_run_demo_seeder_action() {
 			if ( ! empty( $gallery_ids ) ) {
 				update_post_meta( $pid, '_amt_project_gallery', implode( ',', array_unique( $gallery_ids ) ) );
 			}
-			if ( 1 === $idx ) {
-				$before_id = amt_import_bundled_image( 'excavator-site.jpg' );
-				$after_id  = amt_import_bundled_image( 'project-infrastructure.jpg' );
-				if ( $before_id && $after_id ) {
-					update_post_meta( $pid, '_amt_project_before_img', wp_get_attachment_url( $before_id ) );
-					update_post_meta( $pid, '_amt_project_after_img', wp_get_attachment_url( $after_id ) );
-					update_post_meta( $pid, '_amt_project_before_label', 'Before — Excavation & Sub-Base' );
-					update_post_meta( $pid, '_amt_project_after_label', 'After — Completed Premix Asphalt' );
-				}
+
+			// Pre-populate Before/After slider on Westridge Road project using its 2 real site photos
+			if ( 1 === $idx && count( $gallery_ids ) >= 2 ) {
+				update_post_meta( $pid, '_amt_project_before_img', wp_get_attachment_url( $gallery_ids[1] ) );
+				update_post_meta( $pid, '_amt_project_after_img', wp_get_attachment_url( $gallery_ids[0] ) );
+				update_post_meta( $pid, '_amt_project_before_label', 'Site Progress' );
+				update_post_meta( $pid, '_amt_project_after_label', 'Completed Premix Road' );
 			}
 		}
 	}

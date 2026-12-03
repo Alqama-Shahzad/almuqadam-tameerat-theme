@@ -93,12 +93,13 @@ if ( $proj_query->have_posts() ) {
 		} elseif ( false !== stripos( $seed['category'], 'water' ) ) {
 			$filter_key = 'water';
 		}
-		$primary = AMT_THEME_URI . '/assets/images/' . $seed['image'];
-		$slides  = array( $primary );
-		foreach ( $fallback_galleries[ $filter_key ] as $extra ) {
-			if ( ! in_array( $extra, $slides, true ) ) {
-				$slides[] = $extra;
+		$slides = array();
+		if ( ! empty( $seed['gallery'] ) ) {
+			foreach ( $seed['gallery'] as $g_path ) {
+				$slides[] = AMT_THEME_URI . '/assets/images/' . $g_path;
 			}
+		} else {
+			$slides[] = AMT_THEME_URI . '/assets/images/' . $seed['image'];
 		}
 		$projects[] = array(
 			'title'      => $seed['name'],
