@@ -1,0 +1,229 @@
+/* ==========================================================================
+   AL-MUQADAM TAMEERAT — WORDPRESS ADMIN UI STYLES
+   ========================================================================== */
+
+.amt-admin-wrap {
+  max-width: 1040px;
+}
+
+.amt-admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  background: #111114;
+  color: #f4f2ed;
+  border-radius: 10px;
+  margin-top: 16px;
+  margin-bottom: 18px;
+}
+
+.amt-admin-header h1 {
+  color: #fff;
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.amt-admin-header p {
+  margin: 0;
+  color: #a8a7a1;
+}
+
+.amt-nav-tabs {
+  margin-bottom: 0;
+}
+
+.amt-settings-card {
+  background: #fff;
+  border: 1px solid #dcdcde;
+  border-top: none;
+  padding: 24px 28px;
+  border-radius: 0 0 8px 8px;
+}
+
+.amt-settings-card h2 {
+  margin-top: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.amt-settings-card h3 {
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px dashed #ddd;
+  color: #ea580c;
+}
+
+.amt-opt-row {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 16px;
+  align-items: start;
+  padding: 10px 0;
+}
+
+.amt-opt-row label {
+  font-weight: 600;
+  padding-top: 6px;
+}
+
+.amt-opt-control input[type="text"],
+.amt-opt-control input[type="url"],
+.amt-opt-control input[type="email"],
+.amt-opt-control textarea {
+  width: 100%;
+  max-width: 620px;
+}
+
+.amt-image-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.amt-image-url {
+  flex: 1;
+  min-width: 260px;
+}
+
+.amt-image-thumb {
+  width: 64px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.amt-setup-list {
+  list-style: disc;
+  margin-left: 20px;
+  line-height: 1.7;
+}
+
+/* Feature Toggle Switches */
+.amt-toggle-row {
+  border-bottom: 1px solid #f0f0f1;
+  padding: 12px 0;
+}
+
+.amt-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.amt-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.amt-switch-slider {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: #c3c4c7;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+}
+
+.amt-switch-slider::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
+}
+
+.amt-switch input:checked + .amt-switch-slider {
+  background: #ea580c;
+}
+
+.amt-switch input:checked + .amt-switch-slider::after {
+  transform: translateX(20px);
+}
+
+.amt-switch-state {
+  font-weight: 600;
+  font-size: 13px;
+  color: #1d2327;
+}
+
+/* Meta Boxes */
+.amt-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.amt-meta-field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.amt-meta-field input[type="text"],
+.amt-meta-field input[type="date"],
+.amt-meta-field select {
+  width: 100%;
+}
+
+.amt-meta-checkbox {
+  display: flex;
+  align-items: center;
+  padding-top: 22px;
+}
+
+.amt-gallery-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.amt-gallery-thumb {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #ccc;
+}
+
+.amt-gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.amt-remove-gallery-img {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  cursor: pointer;
+  line-height: 1;
+}
+
+@media (max-width: 782px) {
+  .amt-opt-row,
+  .amt-meta-grid {
+    grid-template-columns: 1fr;
+  }
+}

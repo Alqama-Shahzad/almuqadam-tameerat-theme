@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al-Muqadam Tameerat (Pvt) Ltd — We Build. We Serve.</title>
+  <meta name="description" content="Al-Muqadam Tameerat (Pvt) Ltd is an Islamabad & Rawalpindi based civil, infrastructure, residential, commercial, and defense construction engineering firm." />
+
+  <!-- Fonts: Barlow Condensed (Display), Plus Jakarta Sans (Body), JetBrains Mono (Technical Meta) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Floating Glassmorphic Pill Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand-logo" aria-label="Al-Muqadam Tameerat Home">
+        <span class="brand-emblem">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M6 34L20 6L34 34H27.2L20 19.4L12.8 34H6Z" fill="currentColor"/>
+            <path d="M15.5 34L20 24.5L24.5 34H15.5Z" fill="#EA580C"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>AL-MUQADAM</strong>
+          <small>TAMEERAT (PVT) LTD</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#fleet" class="nav-link">Equipment</a>
+        <a href="#process" class="nav-link">HSE &amp; Process</a>
+        <a href="#footer" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-pill btn-pill--accent magnetic-btn" data-open-quote>
+          <span>Request Quote</span>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="mobile-drawer-links">
+        <a href="#about" class="mobile-link"><span>01</span> About Company</a>
+        <a href="#services" class="mobile-link"><span>02</span> Services</a>
+        <a href="#projects" class="mobile-link"><span>03</span> Projects</a>
+        <a href="#fleet" class="mobile-link"><span>04</span> Heavy Fleet</a>
+        <a href="#process" class="mobile-link"><span>05</span> Process &amp; HSE</a>
+        <a href="#footer" class="mobile-link"><span>06</span> Contact Us</a>
+      </div>
+      <div class="mobile-drawer-meta">
+        <p>Gulberg Greens, Islamabad • +92-51-6100022</p>
+        <button type="button" class="btn-pill btn-pill--accent" data-open-quote>Request Consultation</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="smooth-wrapper">
+    <!-- ==================== 01. HERO SECTION ==================== -->
+    <section class="hero" id="hero">
+      <div class="hero-media">
+        <img
+          src="assets/images/hero-construction.jpg"
+          alt="Modern steel and concrete construction project with tower crane at golden hour"
+          class="hero-bg-img"
+        />
+        <div class="hero-overlay"></div>
+        <div class="hero-grid-lines" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-top-meta">
+          <div class="eyebrow-tag">
+            <span>ISLAMABAD • RAWALPINDI • MURREE • SIALKOT</span>
+          </div>
+          <div class="hero-cert-pill">
+            <span>CIVIL • DEFENSE • INFRASTRUCTURE CONTRACTORS</span>
+          </div>
+        </div>
+
+        <div class="hero-headline-wrap">
+          <h1 class="hero-title">
+            <span class="line-mask"><span class="line-inner">WE BUILD.</span></span>
+            <span class="line-mask"><span class="line-inner accent-text">WE SERVE.</span></span>
+          </h1>
+          <p class="hero-subtitle hero-fade">
+            Al-Muqadam Tameerat (Pvt) Ltd delivers precision civil infrastructure, defense facilities, institutional complexes, and commercial developments engineered to endure across Pakistan.
+          </p>
+          <div class="hero-cta-row hero-fade">
+            <a href="#projects" class="btn-pill btn-pill--primary magnetic-btn">
+              <span>Explore 13+ Projects</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <button type="button" class="btn-pill btn-pill--ghost magnetic-btn" data-open-quote>
+              <span>Schedule Consultation</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Floating Hero Bento Metrics (Inspired by Ref 2 & Ref 4) -->
+        <div class="hero-bento-row">
+          <div class="hero-kpi-card hero-kpi-card--dark hero-fade">
+            <div class="kpi-value" data-count="13" data-suffix="+">13+</div>
+            <div class="kpi-label">Completed Defense, Institutional &amp; Civil Projects</div>
+          </div>
+          <div class="hero-kpi-card hero-kpi-card--glass hero-fade">
+            <div class="kpi-value" data-count="16" data-suffix="">16</div>
+            <div class="kpi-label">Owned Heavy Machinery &amp; Earthmoving Units</div>
+          </div>
+          <div class="hero-kpi-card hero-kpi-card--glass hero-fade">
+            <div class="kpi-value">E-9 &amp; RWP</div>
+            <div class="kpi-label">Active Footprint Across Islamabad, Rawalpindi &amp; Sialkot</div>
+          </div>
+          <a href="#about" class="hero-scroll-indicator hero-fade" aria-label="Scroll down to explore">
+            <span class="scroll-circle">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 5V19M12 19L6 13M12 19L18 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="scroll-label">SCROLL TO EXPLORE</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02. TRUSTED BY CLIENT MARQUEE ==================== -->
+    <section class="clients-strip" aria-label="Trusted By Leading Institutions">
+      <div class="container clients-header">
+        <div class="clients-title-group">
+          <span class="clients-accent-bar" aria-hidden="true"></span>
+          <span class="mono-label">TRUSTED BY NATIONAL &amp; DEFENSE INSTITUTIONS</span>
+        </div>
+        <span class="mono-label muted">6 TIER-1 PUBLIC &amp; DEFENSE ORGANIZATIONS</span>
+      </div>
+      <div class="marquee-wrap">
+        <div class="marquee-track">
+          <!-- Set 1 -->
+          <div class="client-card">
+            <div class="client-logo-box">
+              <img src="assets/images/clients/mes-logo.png" alt="Military Engineering Services logo" />
+            </div>
+            <div class="client-info">
+              <span class="client-name">Military Engineering Services</span>
+              <span class="client-sector">Defense Engineering • MES</span>
+            </div>
+          </div>
+          <div class="client-card">
+            <div class="client-logo-box">
+              <img src="assets/images/clients/ff-logo.png" alt="Fauji Foundation Rawalpindi logo" />
+            </div>
+            <div class="client-info">
+              <span class="client-name">Fauji Foundation Rawalpindi</span>
+              <span class="client-sector">Institutional &amp; Welfare</span>
+            </div>
+          </div>
+          <div class="client-card">
+            <div class="client-logo-box">
+              <img src="assets/images/clients/ahd-logo.png" alt="Army Housing Directorate logo" />
+            </div>
+            <div class="client-info">
+              <span class="client-name">Army Housing Directorate</span>
+              <span class="client-sector">Defense Housing • GHQ</span>
+            </div>
+          </div>
+          <div class="client-card">
+            <div class="client-logo-box">
+              <img src="assets/images/clients/ahs-logo.png" alt="Askari Colonies Management logo" />
+            </div>
+            <div class="client-info">
+              <span class="client-name">Askari Colonies Management</span>
+              <span class="client-sector">Residential Colonies</span>
+            </div>
+          </div>
+          <div class="client-card">
+            <div class="client-logo-box">
+              <img src="assets/images/clients/mpcl-logo.png" alt="Mari Petroleum Company Limited logo" />
+            </div>
+            <div class="client-info">
+              <span class="client-name">Mari Petroleum Company Ltd</span>
+              <span class="client-sector">Energy &amp; Corporate • MPCL</span>
+            </div>
+          </div>
+          <div class="client-card">
+            <div class="client-logo-box">
+              <img src="assets/images/clients/pips-logo.png" alt="Parliament House Islamabad logo" />
+            </div>
+            <div class="client-info">
+              <span class="client-name">Parliament House Islamabad</span>
+              <span class="client-sector">Federal Legislative • PIPS</span>
+            </div>
+          </div>
+          <!-- Set 2 (Seamless Loop) -->
+          <div class="client-card" aria-hidden="true">
+            <div class="client-logo-box">
+              <img src="assets/images/clients/mes-logo.png" alt="" />
+            </div>
+            <div class="client-info">
+              <span class="client-name">Military Engineering Services</span>
+              <span class="client-sector">Defense Engineering • MES</span>
+            </div>
+          </div>
+          <div class="client-card" aria-hidden="true">
+            <div class="client-logo-box">
+              <img src="assets/images/clients/ff-logo.png" alt="" />
+            </div>
+            <div class="client-info">
+              <span class="client-name">Fauji Foundation Rawalpindi</span>
+              <span class="client-sector">Institutional &amp; Welfare</span>
+            </div>
+          </div>
+          <div class="client-card" aria-hidden="true">
+            <div class="client-logo-box">
+              <img src="assets/images/clients/ahd-logo.png" alt="" />
+            </div>
+            <div class="client-info">
+              <span class="client-name">Army Housing Directorate</span>
+              <span class="client-sector">Defense Housing • GHQ</span>
+            </div>
+          </div>
+          <div class="client-card" aria-hidden="true">
+            <div class="client-logo-box">
+              <img src="assets/images/clients/ahs-logo.png" alt="" />
+            </div>
+            <div class="client-info">
+              <span class="client-name">Askari Colonies Management</span>
+              <span class="client-sector">Residential Colonies</span>
+            </div>
+          </div>
+          <div class="client-card" aria-hidden="true">
+            <div class="client-logo-box">
+              <img src="assets/images/clients/mpcl-logo.png" alt="" />
+            </div>
+            <div class="client-info">
+              <span class="client-name">Mari Petroleum Company Ltd</span>
+              <span class="client-sector">Energy &amp; Corporate • MPCL</span>
+            </div>
+          </div>
+          <div class="client-card" aria-hidden="true">
+            <div class="client-logo-box">
+              <img src="assets/images/clients/pips-logo.png" alt="" />
+            </div>
+            <div class="client-info">
+              <span class="client-name">Parliament House Islamabad</span>
+              <span class="client-sector">Federal Legislative • PIPS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03. EDITORIAL MANIFESTO & STATS (Ref 1 + Ref 4) ==================== -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="section-meta-row reveal-up">
+          <span class="mono-label accent-text">01 — COMPANY PROFILE</span>
+          <span class="mono-label">AL-MUQADAM TAMEERAT (PRIVATE) LIMITED</span>
+        </div>
+
+        <h2 class="manifesto-statement reveal-up">
+          FROM DEFENSE GARRISONS TO MODERN URBAN INFRASTRUCTURE, WE DELIVER <span class="accent-text">PRECISION ENGINEERING</span> BUILT FOR GENERATIONS.
+        </h2>
+
+        <div class="about-grid">
+          <div class="about-visual-col reveal-clip">
+            <div class="about-image-frame">
+              <img
+                src="assets/images/tower-crane-site.jpg"
+                alt="Multi-story reinforced concrete construction site with tower crane"
+                class="parallax-img"
+              />
+              <div class="about-image-badge">
+                <span class="mono-label">HEADQUARTERS</span>
+                <strong>Gulberg Greens Business Park, Islamabad</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-copy-col">
+            <p class="lead-paragraph reveal-up">
+              Headquartered in Islamabad, Al-Muqadam Tameerat (Pvt) Ltd combines veteran military leadership, qualified civil &amp; electrical engineers, and an in-house heavy machinery fleet to execute complex turnkey projects on schedule.
+            </p>
+            <p class="body-paragraph reveal-up">
+              Whether constructing 192-man barracks at Chaklala Garrison, laying multi-kilometer premix roads in Sector E-9, or engineering 100,000-gallon water storage systems at EME College, every site operates under strict Health, Safety &amp; Environment (HSE) standards.
+            </p>
+
+            <!-- Interactive Sector Focus Switcher (Inspired by Ref 1 year/milestone bar) -->
+            <div class="sector-tabs reveal-up" role="tablist" aria-label="Core Sectors">
+              <button type="button" class="sector-tab is-active" data-sector="defense">Defense &amp; Institutional</button>
+              <button type="button" class="sector-tab" data-sector="roads">Roads &amp; Civil</button>
+              <button type="button" class="sector-tab" data-sector="water">Water &amp; Utilities</button>
+              <button type="button" class="sector-tab" data-sector="commercial">Residential &amp; Commercial</button>
+            </div>
+            <div class="sector-panel reveal-up" id="sector-panel">
+              <div class="sector-stat">01 / SECTOR FOCUS</div>
+              <p id="sector-description">
+                Turnkey barracks, Married Officers Quarters (MOQs), hostels, and skill development centers delivered for MES, PAFWA, and Army Housing.
+              </p>
+            </div>
+
+            <div class="stats-grid reveal-up">
+              <div class="stat-box">
+                <div class="stat-num" data-count="13" data-suffix="+">13+</div>
+                <div class="stat-desc">Major Projects Delivered</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num" data-count="16" data-suffix="">16</div>
+                <div class="stat-desc">Owned Heavy Machines</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num" data-count="06" data-suffix="">06</div>
+                <div class="stat-desc">Tier-1 Institutional Clients</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num" data-count="100" data-suffix="%">100%</div>
+                <div class="stat-desc">HSE Compliance Focus</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04. SERVICES — DARK STICKY + 01–04 MATRIX (Ref 1 + Ref 3) ==================== -->
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="services-header">
+          <div>
+            <span class="mono-label accent-text">02 — CORE SERVICES</span>
+            <h2 class="section-heading section-heading--light reveal-up">
+              ENGINEERED SOLUTIONS<br />ACROSS FOUR PILLARS
+            </h2>
+          </div>
+          <p class="services-intro reveal-up">
+            From structural excavation and heavy asphalt paving to high-voltage cabling and turnkey architectural handover — every discipline managed under one accountable roof.
+          </p>
+        </div>
+
+        <div class="services-interactive-grid">
+          <!-- Left: Interactive Service List -->
+          <div class="services-list" id="services-list">
+            <article class="service-row is-active" data-service="0">
+              <div class="service-row-top">
+                <span class="service-num">01</span>
+                <h3 class="service-name">Residential Developments</h3>
+                <span class="service-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="service-desc">
+                Custom residences, multi-unit hostels, Married Officers Quarters (MOQs), and complete colony renovations crafted with durable structural finishes.
+              </p>
+              <div class="service-tags">
+                <span>Custom Homes</span>
+                <span>MOQs &amp; Hostels</span>
+                <span>Turnkey Finishes</span>
+              </div>
+            </article>
+
+            <article class="service-row" data-service="1">
+              <div class="service-row-top">
+                <span class="service-num">02</span>
+                <h3 class="service-name">Commercial &amp; Institutional</h3>
+                <span class="service-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="service-desc">
+                Modern office complexes, training centers like PAFWA PSDC E-9, barracks, and retail environments engineered for functionality and longevity.
+              </p>
+              <div class="service-tags">
+                <span>Office Buildings</span>
+                <span>Training Centers</span>
+                <span>Defense Facilities</span>
+              </div>
+            </article>
+
+            <article class="service-row" data-service="2">
+              <div class="service-row-top">
+                <span class="service-num">03</span>
+                <h3 class="service-name">Civil &amp; Road Infrastructure</h3>
+                <span class="service-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="service-desc">
+                Premix asphalt roadways, colony street networks, earthwork grading, storm drainage, and heavy civil earthmoving across Islamabad, Rawalpindi &amp; Murree.
+              </p>
+              <div class="service-tags">
+                <span>Premix Asphalt</span>
+                <span>Earthwork &amp; Grading</span>
+                <span>Colony Networks</span>
+              </div>
+            </article>
+
+            <article class="service-row" data-service="3">
+              <div class="service-row-top">
+                <span class="service-num">04</span>
+                <h3 class="service-name">Industrial &amp; Utility Systems</h3>
+                <span class="service-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="service-desc">
+                100,000-gallon RCC water tanks, 40HP pumping stations, GI &amp; HDPE pipelines, and HT electrical cable upgradation for high-demand sites.
+              </p>
+              <div class="service-tags">
+                <span>Water Tanks &amp; Pumps</span>
+                <span>GI / HDPE Pipelines</span>
+                <span>HT Cabling</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right: Live Visual Preview + Ref 1 Stepped 01–04 Columns -->
+          <div class="services-visual-col">
+            <div class="service-preview-card">
+              <img
+                src="assets/images/tower-crane-site.jpg"
+                alt="Residential and multi-story building construction"
+                class="service-preview-img is-visible"
+                data-preview="0"
+              />
+              <img
+                src="assets/images/project-institutional.jpg"
+                alt="Commercial and institutional complex"
+                class="service-preview-img"
+                data-preview="1"
+              />
+              <img
+                src="assets/images/project-infrastructure.jpg"
+                alt="Civil and road infrastructure paving"
+                class="service-preview-img"
+                data-preview="2"
+              />
+              <img
+                src="assets/images/excavator-site.jpg"
+                alt="Excavation, utility trenching, and foundation engineering"
+                class="service-preview-img"
+                data-preview="3"
+              />
+              <div class="service-preview-caption">
+                <span class="mono-label" id="preview-code">01 — DISCIPLINE</span>
+                <strong id="preview-title">Residential Developments</strong>
+              </div>
+            </div>
+
+            <!-- Signature 01–04 Stepped Color Blocks (Direct nod to Ref 1) -->
+            <div class="stepped-pillars" aria-label="Service index visual">
+              <button type="button" class="pillar-bar is-active" data-pillar="0">
+                <span class="pillar-num">01</span>
+                <span class="pillar-tag">RESIDENTIAL</span>
+              </button>
+              <button type="button" class="pillar-bar pillar-bar--light" data-pillar="1">
+                <span class="pillar-num">02</span>
+                <span class="pillar-tag">COMMERCIAL</span>
+              </button>
+              <button type="button" class="pillar-bar pillar-bar--orange" data-pillar="2">
+                <span class="pillar-num">03</span>
+                <span class="pillar-tag">INFRASTRUCTURE</span>
+              </button>
+              <button type="button" class="pillar-bar pillar-bar--dark" data-pillar="3">
+                <span class="pillar-num">04</span>
+                <span class="pillar-tag">UTILITIES</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05. FEATURED PROJECTS — STAGGERED SPLIT GRID (Ref 1 + Ref 3) ==================== -->
+    <section class="projects-section" id="projects">
+      <div class="container">
+        <div class="projects-top-bar">
+          <div>
+            <span class="mono-label accent-text">03 — EXECUTED PORTFOLIO</span>
+            <h2 class="section-heading reveal-up">SIGNATURE PROJECTS</h2>
+          </div>
+
+          <div class="project-filters" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-chip is-active" data-filter="all">All (04 Featured)</button>
+            <button type="button" class="filter-chip" data-filter="buildings">Buildings</button>
+            <button type="button" class="filter-chip" data-filter="roads">Roads &amp; Civil</button>
+            <button type="button" class="filter-chip" data-filter="water">Water &amp; Power</button>
+          </div>
+        </div>
+
+        <div class="projects-stagger-grid" id="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card project-card--split reveal-clip" data-category="buildings">
+            <div class="project-card-content">
+              <div class="project-meta">
+                <span class="mono-label accent-text">01 / INSTITUTIONAL</span>
+                <span class="mono-label">SECTOR E-9, ISLAMABAD</span>
+              </div>
+              <h3 class="project-title">PAFWA Skills Development Centre (PSDC)</h3>
+              <p class="project-summary">
+                Full civil construction, architectural finishing, and MEP integration for a dedicated vocational and community development facility in E-9, Islamabad.
+              </p>
+              <div class="project-specs">
+                <span>Turnkey Civil</span>
+                <span>Institutional</span>
+              </div>
+            </div>
+            <div class="project-card-media">
+              <img src="assets/images/project-institutional.jpg" alt="PAFWA Skills Development Centre architectural building" class="parallax-img" />
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card project-card--split project-card--reverse reveal-clip" data-category="roads">
+            <div class="project-card-content">
+              <div class="project-meta">
+                <span class="mono-label accent-text">02 / ROAD INFRASTRUCTURE</span>
+                <span class="mono-label">WESTRIDGE &amp; E-9, RWP / ISB</span>
+              </div>
+              <h3 class="project-title">Premix Asphalt &amp; Residential Colony Road Networks</h3>
+              <p class="project-summary">
+                Multi-site heavy earthwork, sub-base compaction, and machine-laid premix asphalt roads across Westridge Rawalpindi, Javed Sultan Shaheed Colony, and E-9 Islamabad.
+              </p>
+              <div class="project-specs">
+                <span>Premix Surfacing</span>
+                <span>Heavy Compaction</span>
+              </div>
+            </div>
+            <div class="project-card-media">
+              <img src="assets/images/project-infrastructure.jpg" alt="Premix asphalt road construction project" class="parallax-img" />
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card project-card--split reveal-clip" data-category="buildings">
+            <div class="project-card-content">
+              <div class="project-meta">
+                <span class="mono-label accent-text">03 / DEFENSE ACCOMMODATION</span>
+                <span class="mono-label">CHAKLALA GARRISON &amp; SIALKOT</span>
+              </div>
+              <h3 class="project-title">192-Men Barrack, Girls Hostel &amp; Officer Quarters</h3>
+              <p class="project-summary">
+                High-capacity residential defense infrastructure including the 192-Men Barrack at Chaklala Garrison, E-9 Girls Hostel, and 02 × MOQs at Sialkot.
+              </p>
+              <div class="project-specs">
+                <span>Defense Spec</span>
+                <span>RCC Structure</span>
+              </div>
+            </div>
+            <div class="project-card-media">
+              <img src="assets/images/tower-crane-site.jpg" alt="Defense barrack and structural construction" class="parallax-img" />
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card project-card--split project-card--reverse reveal-clip" data-category="water">
+            <div class="project-card-content">
+              <div class="project-meta">
+                <span class="mono-label accent-text">04 / WATER &amp; HT UTILITIES</span>
+                <span class="mono-label">EME COLLEGE, MURREE &amp; E-9</span>
+              </div>
+              <h3 class="project-title">100,000-Gal Water Tank, Pipelines &amp; HT Cable Upgrade</h3>
+              <p class="project-summary">
+                Critical utility engineering: 100,000-gallon RCC water reservoir at EME College, 40HP pumping stations, 7KM GI/HDPE pipelines in Murree &amp; Rawalpindi, plus E-9 HT cable replacement.
+              </p>
+              <div class="project-specs">
+                <span>7KM Pipelines</span>
+                <span>100K Gal Reservoir</span>
+              </div>
+            </div>
+            <div class="project-card-media">
+              <img src="assets/images/excavator-site.jpg" alt="Hydraulic excavator and concrete foundation civil utility works" class="parallax-img" />
+            </div>
+          </article>
+        </div>
+
+        <div class="projects-archive-cta reveal-up">
+          <div>
+            <span class="mono-label">COMPLETE TRACK RECORD</span>
+            <p>View the complete directory of all <strong>13 executed projects</strong> across Islamabad, Rawalpindi, Murree &amp; Sialkot.</p>
+          </div>
+          <button type="button" class="btn-pill btn-pill--primary magnetic-btn" id="open-projects-modal">
+            <span>View All 13 Projects</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06. ORANGE KINETIC TICKER (Ref 1 + Ref 3) ==================== -->
+    <section class="kinetic-banner" aria-hidden="true">
+      <div class="kinetic-row kinetic-row--left">
+        <span>HEAVY MACHINERY FLEET</span>
+        <span class="sep">◆</span>
+        <span>TIMELY PROJECT DELIVERY</span>
+        <span class="sep">◆</span>
+        <span>HSE CERTIFIED OPERATIONS</span>
+        <span class="sep">◆</span>
+        <span>ISLAMABAD &amp; RAWALPINDI</span>
+        <span class="sep">◆</span>
+        <span>HEAVY MACHINERY FLEET</span>
+        <span class="sep">◆</span>
+        <span>TIMELY PROJECT DELIVERY</span>
+        <span class="sep">◆</span>
+      </div>
+    </section>
+
+    <!-- ==================== 07. OWNED MACHINERY & EQUIPMENT FLEET ==================== -->
+    <section class="fleet-section" id="fleet">
+      <div class="container">
+        <div class="fleet-header">
+          <div>
+            <span class="mono-label accent-text">04 — MACHINERY &amp; FLEET</span>
+            <h2 class="section-heading reveal-up">IN-HOUSE HEAVY FLEET</h2>
+          </div>
+          <p class="fleet-intro reveal-up">
+            Zero third-party mobilization bottlenecks. We deploy our own fleet of 16 earthmoving, grading, compaction, and concrete units directly to project sites.
+          </p>
+        </div>
+
+        <div class="fleet-bento-grid">
+          <div class="fleet-card reveal-up">
+            <span class="fleet-cat">EARTHMOVING</span>
+            <h3>Komatsu D-85 &amp; Caterpillar D-4</h3>
+            <p>Heavy-duty bulldozers and Front End Loader 996 for site clearing, bulk excavation, and foundation prep.</p>
+            <div class="fleet-make">KOMATSU • CATERPILLAR</div>
+          </div>
+
+          <div class="fleet-card reveal-up">
+            <span class="fleet-cat">EXCAVATION</span>
+            <h3>Hitachi EX-200 &amp; Daewoo EX-100</h3>
+            <p>Precision hydraulic excavators engineered for deep trenching, pipeline corridors, and structural footings.</p>
+            <div class="fleet-make">HITACHI • DAEWOO</div>
+          </div>
+
+          <div class="fleet-card reveal-up">
+            <span class="fleet-cat">PAVING &amp; COMPACTION</span>
+            <h3>Motor Grader 500 &amp; Dynapac Rollers</h3>
+            <p>Kawasaki 8-Ton Road Roller, Dynapac Tandem Roller, and Sheep Foot Rollers for highway-grade compaction.</p>
+            <div class="fleet-make">KOMATSU • KAWASAKI • DYNAPAC</div>
+          </div>
+
+          <div class="fleet-card reveal-up">
+            <span class="fleet-cat">HAULAGE &amp; CONCRETE</span>
+            <h3>Hino &amp; Nissan Dumpers + Mixers</h3>
+            <p>Heavy dumpers, Belarus tractors with blades &amp; trolleys, concrete mixers, scrapers, and full shuttering plates.</p>
+            <div class="fleet-make">HINO • NISSAN • BELARUS</div>
+          </div>
+        </div>
+
+        <div class="fleet-footer-bar reveal-up">
+          <span class="mono-label">16 REGISTERED MACHINERY &amp; EQUIPMENT CATEGORIES</span>
+          <button type="button" class="text-action-btn" id="open-fleet-modal">
+            Inspect Full 16-Item Equipment Schedule →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 08. PROCESS, HSE & LEADERSHIP (Ref 4 + Ref 2) ==================== -->
+    <section class="process-section" id="process">
+      <div class="container">
+        <div class="process-top">
+          <div>
+            <span class="mono-label accent-text">05 — EXECUTION &amp; LEADERSHIP</span>
+            <h2 class="section-heading reveal-up">FROM TENDER TO HANDOVER</h2>
+          </div>
+          <p class="reveal-up">
+            Structured project controls, strict statutory &amp; HSE compliance, and hands-on director oversight ensure predictable delivery on every contract.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step reveal-up">
+            <span class="step-index">01</span>
+            <h3>Survey &amp; Engineering</h3>
+            <p>Site feasibility, BOQ verification, Primavera scheduling, and structural detailing before breaking ground.</p>
+          </div>
+          <div class="process-step reveal-up">
+            <span class="step-index">02</span>
+            <h3>Rapid Mobilization</h3>
+            <p>Direct deployment of our owned excavators, dozers, dumpers, and certified site engineers within days.</p>
+          </div>
+          <div class="process-step reveal-up">
+            <span class="step-index">03</span>
+            <h3>HSE &amp; Quality Control</h3>
+            <p>Zero-compromise Health, Safety &amp; Environment protocols, routine site audits, and material lab testing.</p>
+          </div>
+          <div class="process-step reveal-up">
+            <span class="step-index">04</span>
+            <h3>On-Time Handover</h3>
+            <p>Rigorous snag inspection, utility commissioning, and documented handover to defense and corporate clients.</p>
+          </div>
+        </div>
+
+        <!-- Board of Directors & HSE Spotlight -->
+        <div class="leadership-hse-split">
+          <div class="leadership-panel reveal-up">
+            <div class="panel-head">
+              <span class="mono-label accent-text">BOARD OF DIRECTORS</span>
+              <h3>Veteran &amp; Corporate Leadership</h3>
+            </div>
+            <div class="directors-list">
+              <div class="director-row">
+                <div class="director-identity">
+                  <div class="director-avatar">
+                    <img src="assets/images/directors/abdul-rehman.png" alt="Lt Col (Retd) Abdul Rehman headshot" />
+                  </div>
+                  <div>
+                    <strong>Lt Col (Retd) Abdul Rehman</strong>
+                    <span>Chief Executive Officer (CEO)</span>
+                  </div>
+                </div>
+                <span class="director-role-badge">CEO</span>
+              </div>
+              <div class="director-row">
+                <div class="director-identity">
+                  <div class="director-avatar">
+                    <img src="assets/images/directors/kanwal-rehman.png" alt="Mrs. Kanwal Rehman headshot" />
+                  </div>
+                  <div>
+                    <strong>Mrs. Kanwal Rehman</strong>
+                    <span>Board of Directors</span>
+                  </div>
+                </div>
+                <span class="director-role-badge">DIRECTOR</span>
+              </div>
+              <div class="director-row">
+                <div class="director-identity">
+                  <div class="director-avatar">
+                    <img src="assets/images/directors/mishal-khan.png" alt="Miss Mishal Khan headshot" />
+                  </div>
+                  <div>
+                    <strong>Miss Mishal Khan</strong>
+                    <span>Board of Directors</span>
+                  </div>
+                </div>
+                <span class="director-role-badge">DIRECTOR</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hse-panel reveal-up">
+            <span class="mono-label accent-text">H.S.E POLICY COMMITMENT</span>
+            <h3>Safety First on Every Work Site</h3>
+            <p>
+              Al-Muqadam Tameerat (Pvt) Ltd places Health, Safety, and Environmental protection at the core of all construction activities. Every engineer, supervisor, and subcontractor operates under documented risk assessment, PPE enforcement, and statutory compliance across all project zones.
+            </p>
+            <div class="hse-badges">
+              <span>Zero-Incident Target</span>
+              <span>PPE Enforced</span>
+              <span>24/7 Site Supervision</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 09. ARCHITECTURAL SPLIT CTA BANNER ==================== -->
+    <section class="cta-banner">
+      <div class="cta-banner-bg">
+        <img src="assets/images/project-infrastructure.jpg" alt="Al-Muqadam civil construction project at dusk" class="parallax-img" />
+        <div class="cta-banner-overlay"></div>
+      </div>
+      <div class="container cta-grid">
+        <div class="cta-main-col">
+          <span class="mono-label accent-text reveal-up">PROJECT INQUIRIES &amp; TENDERS</span>
+          <h2 class="cta-title reveal-up">
+            BUILT TO SPECIFICATION.<br />DELIVERED ON SCHEDULE.
+          </h2>
+          <p class="cta-copy reveal-up">
+            Partner with Al-Muqadam Tameerat (Pvt) Ltd for residential, commercial, defense, and civil infrastructure contracts across Islamabad, Rawalpindi, Murree, and Sialkot.
+          </p>
+          <div class="cta-actions reveal-up">
+            <button type="button" class="btn-pill btn-pill--accent magnetic-btn" data-open-quote>
+              <span>Request Project Proposal</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <a href="tel:+92516100022" class="btn-pill btn-pill--ghost">
+              <span>Call +92-51-6100022</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="cta-desk-card reveal-up" aria-label="Direct Tender and Islamabad Office Desk">
+          <div class="cta-desk-top">
+            <span class="mono-label accent-text">DIRECT TENDER &amp; ENGINEERING DESK</span>
+            <h3>Islamabad Head Office</h3>
+          </div>
+          <div class="cta-desk-rows">
+            <div class="cta-desk-row">
+              <span class="mono-label">LOCATION</span>
+              <p>Office 13, 3rd Floor, AMS Tower, Gulberg Trade Center, Gulberg Greens, Islamabad</p>
+            </div>
+            <div class="cta-desk-row cta-desk-row--split">
+              <div>
+                <span class="mono-label">TELEPHONE</span>
+                <a href="tel:+92516100022">+92-51-6100022</a>
+              </div>
+              <div>
+                <span class="mono-label">EMAIL</span>
+                <a href="mailto:info@almuqadam.com">info@almuqadam.com</a>
+              </div>
+            </div>
+          </div>
+          <div class="cta-desk-tags">
+            <span>BOQ &amp; Tender Review</span>
+            <span>Turnkey Civil</span>
+            <span>Own Fleet Ready</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 10. ARCHITECTURAL WATERMARK FOOTER (Ref 3 + Ref 4) ==================== -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#hero" class="brand-logo brand-logo--light">
+            <span class="brand-emblem">
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M6 34L20 6L34 34H27.2L20 19.4L12.8 34H6Z" fill="currentColor"/>
+                <path d="M15.5 34L20 24.5L24.5 34H15.5Z" fill="#EA580C"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <strong>AL-MUQADAM</strong>
+              <small>TAMEERAT (PVT) LTD</small>
+            </span>
+          </a>
+          <p class="footer-tagline">
+            We Build. We Serve. Delivering residential, commercial, institutional, and civil infrastructure across Islamabad, Rawalpindi &amp; Pakistan.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <a href="#about">About Us</a>
+          <a href="#services">Services</a>
+          <a href="#projects">Projects</a>
+          <a href="#fleet">Machinery &amp; Fleet</a>
+          <a href="#process">HSE Policy</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Details</h4>
+          <p>Office 13, 3rd Floor, AMS Tower,<br />Gulberg Trade Center, Business Park,<br />Gulberg Greens, Islamabad</p>
+          <a href="tel:+92516100022">+92-51-6100022</a>
+          <a href="mailto:info@almuqadam.com">info@almuqadam.com</a>
+          <a href="mailto:hr@almuqadam.com">Careers: hr@almuqadam.com</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="https://www.linkedin.com/company/almuqadamtameerat" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <button type="button" class="footer-quote-link" data-open-quote>Request Tender / Quote ↗</button>
+          <span class="footer-region">Service Areas: Islamabad • Rawalpindi • Murree • Sialkot</span>
+        </div>
+      </div>
+
+      <div class="footer-legal-bar">
+        <span>© 2026 Al-Muqadam Tameerat (Pvt) Ltd. All rights reserved.</span>
+        <span>We Build • We Serve</span>
+      </div>
+    </div>
+
+    <!-- Massive Architectural Watermark (Ref 3 & Ref 4) -->
+    <div class="footer-watermark" aria-hidden="true">AL-MUQADAM</div>
+  </footer>
+
+  <!-- ==================== MODALS (13 Projects, 16 Equipment, Quote Inquiry) ==================== -->
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <span class="mono-label accent-text" id="modal-eyebrow">DIRECTORY</span>
+          <h3 id="modal-title">Modal Title</h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Scripts: Lenis Smooth Scroll + GSAP 3 + ScrollTrigger -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
