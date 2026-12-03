@@ -97,29 +97,39 @@ $total_projects = count( amt_get_projects_for_js() );
 			</div>
 		</div>
 
-		<div class="projects-stagger-grid" id="projects-grid">
+		<div class="projects-stack-wrap" id="projects-grid">
 			<?php foreach ( $featured_cards as $idx => $card ) : ?>
 				<?php $is_reverse = ( 1 === $idx % 2 ); ?>
-				<article class="project-card project-card--split <?php echo $is_reverse ? 'project-card--reverse' : ''; ?> reveal-clip" data-category="<?php echo esc_attr( $card['filter_key'] ); ?>">
+				<article
+					class="project-card project-card--split project-stack-card <?php echo $is_reverse ? 'project-card--reverse' : ''; ?>"
+					style="--stack-index: <?php echo esc_attr( $idx ); ?>;"
+					data-category="<?php echo esc_attr( $card['filter_key'] ); ?>"
+				>
 					<div class="project-card-content">
 						<div class="project-meta">
 							<span class="mono-label accent-text"><?php echo esc_html( str_pad( (string) ( $idx + 1 ), 2, '0', STR_PAD_LEFT ) . ' / ' . strtoupper( $card['category'] ) ); ?></span>
-							<span class="mono-label"><?php echo esc_html( strtoupper( $card['location'] ) ); ?></span>
+							<span class="mono-label icon-meta-label"><?php echo amt_icon( 'map-pin', 'amt-icon amt-icon--xs' ); ?> <?php echo esc_html( strtoupper( $card['location'] ) ); ?></span>
 						</div>
 						<h3 class="project-title">
 							<a href="<?php echo esc_url( $card['url'] ); ?>"><?php echo esc_html( $card['title'] ); ?></a>
 						</h3>
 						<p class="project-summary"><?php echo esc_html( $card['summary'] ); ?></p>
-						<?php if ( ! empty( $card['specs'] ) ) : ?>
-							<div class="project-specs">
-								<?php foreach ( $card['specs'] as $spec ) : ?>
-									<span><?php echo esc_html( $spec ); ?></span>
-								<?php endforeach; ?>
-							</div>
-						<?php endif; ?>
+						<div class="project-card-bottom">
+							<?php if ( ! empty( $card['specs'] ) ) : ?>
+								<div class="project-specs">
+									<?php foreach ( $card['specs'] as $spec ) : ?>
+										<span><?php echo esc_html( $spec ); ?></span>
+									<?php endforeach; ?>
+								</div>
+							<?php endif; ?>
+							<a href="<?php echo esc_url( $card['url'] ); ?>" class="project-detail-link">
+								<span>View Project</span>
+								<?php echo amt_icon( 'arrow-up-right', 'amt-icon amt-icon--sm' ); ?>
+							</a>
+						</div>
 					</div>
 					<a href="<?php echo esc_url( $card['url'] ); ?>" class="project-card-media">
-						<img src="<?php echo esc_url( $card['image'] ); ?>" alt="<?php echo esc_attr( $card['title'] ); ?>" class="parallax-img" />
+						<img src="<?php echo esc_url( $card['image'] ); ?>" alt="<?php echo esc_attr( $card['title'] ); ?>" loading="lazy" />
 					</a>
 				</article>
 			<?php endforeach; ?>

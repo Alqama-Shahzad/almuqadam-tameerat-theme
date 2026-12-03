@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AMT_THEME_VERSION', '1.1.0' );
+define( 'AMT_THEME_VERSION', '1.2.0' );
 define( 'AMT_THEME_DIR', get_template_directory() );
 define( 'AMT_THEME_URI', get_template_directory_uri() );
 
@@ -237,34 +237,61 @@ function amt_theme_setup() {
 add_action( 'after_setup_theme', 'amt_theme_setup' );
 
 /**
- * Clean fallback navigation links if no menu is assigned yet.
+ * Clean fallback navigation links with accurate active state detection.
  */
 function amt_get_default_nav_items() {
 	return array(
-		array( 'label' => 'About', 'url' => amt_get_page_url( 'about-us', '#about' ) ),
-		array( 'label' => 'Services', 'url' => amt_get_page_url( 'services', '#services' ) ),
-		array( 'label' => 'Projects', 'url' => amt_get_page_url( 'projects', '#projects' ) ),
-		array( 'label' => 'Equipment', 'url' => amt_get_page_url( 'equipments', '#fleet' ) ),
-		array( 'label' => 'Careers', 'url' => amt_get_page_url( 'careers', '#process' ) ),
-		array( 'label' => 'Contact', 'url' => amt_get_page_url( 'contact-us', '#footer' ) ),
+		array( 'slug' => 'about-us', 'label' => 'About', 'url' => amt_get_page_url( 'about-us', '#about' ), 'active' => is_page( 'about-us' ) ),
+		array( 'slug' => 'services', 'label' => 'Services', 'url' => amt_get_page_url( 'services', '#services' ), 'active' => is_page( 'services' ) ),
+		array( 'slug' => 'projects', 'label' => 'Projects', 'url' => amt_get_page_url( 'projects', '#projects' ), 'active' => is_page( 'projects' ) || is_singular( 'amt_project' ) ),
+		array( 'slug' => 'equipments', 'label' => 'Equipment', 'url' => amt_get_page_url( 'equipments', '#fleet' ), 'active' => is_page( 'equipments' ) ),
+		array( 'slug' => 'careers', 'label' => 'Careers', 'url' => amt_get_page_url( 'careers', '#process' ), 'active' => is_page( 'careers' ) || is_singular( 'amt_career' ) ),
+		array( 'slug' => 'contact-us', 'label' => 'Contact', 'url' => amt_get_page_url( 'contact-us', '#footer' ), 'active' => is_page( 'contact-us' ) ),
 	);
 }
 
 /**
- * Add nav-link class to WordPress menu anchor tags in header.
+ * Add nav-link + is-active classes to WordPress menu anchor tags in header.
  */
 function amt_nav_link_attributes( $atts, $item, $args ) {
 	if ( isset( $args->theme_location ) && 'primary' === $args->theme_location ) {
-		$atts['class'] = isset( $atts['class'] ) ? $atts['class'] . ' nav-link' : 'nav-link';
+		$classes = array( 'nav-link' );
+		if ( ! empty( $item->classes ) && is_array( $item->classes ) ) {
+			$active_markers = array( 'current-menu-item', 'current_page_item', 'current-menu-ancestor', 'current_page_parent' );
+			if ( array_intersect( $active_markers, $item->classes ) ) {
+				$classes[] = 'is-active';
+			}
+		}
+		$atts['class'] = trim( ( isset( $atts['class'] ) ? $atts['class'] . ' ' : '' ) . implode( ' ', $classes ) );
 	}
 	return $atts;
 }
 add_filter( 'nav_menu_link_attributes', 'amt_nav_link_attributes', 10, 3 );
 
 /**
+ * Highlight "Projects" or "Careers" nav item when viewing single CPT posts.
+ */
+function amt_highlight_cpt_menu_items( $classes, $item ) {
+	if ( is_singular( 'amt_project' ) ) {
+		$projects_page = get_page_by_path( 'projects' );
+		if ( $projects_page && (int) $item->object_id === (int) $projects_page->ID ) {
+			$classes[] = 'current-menu-item';
+		}
+	} elseif ( is_singular( 'amt_career' ) ) {
+		$careers_page = get_page_by_path( 'careers' );
+		if ( $careers_page && (int) $item->object_id === (int) $careers_page->ID ) {
+			$classes[] = 'current-menu-item';
+		}
+	}
+	return $classes;
+}
+add_filter( 'nav_menu_css_class', 'amt_highlight_cpt_menu_items', 10, 2 );
+
+/**
  * Load Core Theme Modules
  */
 $amt_modules = array(
+	'/inc/icons.php',
 	'/inc/enqueue.php',
 	'/inc/custom-post-types.php',
 	'/inc/meta-boxes.php',

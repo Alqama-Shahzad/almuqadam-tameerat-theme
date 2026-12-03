@@ -13,7 +13,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="container">
 		<div class="section-meta-row reveal-up">
 			<span class="mono-label accent-text">01 — COMPANY PROFILE</span>
-			<span class="mono-label"><?php echo esc_html( strtoupper( amt_get_option( 'company_full' ) ) ); ?></span>
+			<div class="about-brand-seal">
+				<img src="<?php echo esc_url( AMT_THEME_URI . '/assets/images/brand/logo-dark.webp' ); ?>" alt="<?php echo esc_attr( amt_get_option( 'company_full' ) ); ?> mark" width="24" height="24" loading="lazy" />
+				<span class="mono-label"><?php echo esc_html( strtoupper( amt_get_option( 'company_full' ) ) ); ?></span>
+			</div>
 		</div>
 
 		<h2 class="manifesto-statement reveal-up">
@@ -23,12 +26,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</h2>
 
 		<div class="about-grid">
-			<div class="about-visual-col reveal-clip">
+			<div class="about-visual-col reveal-up">
 				<div class="about-image-frame">
 					<img
 						src="<?php echo esc_url( amt_get_option( 'about_image' ) ); ?>"
 						alt="<?php echo esc_attr( amt_get_option( 'company_full' ) ); ?> active construction site"
-						class="parallax-img"
+						loading="lazy"
 					/>
 					<div class="about-image-badge">
 						<span class="mono-label"><?php echo esc_html( amt_get_option( 'about_badge_label' ) ); ?></span>

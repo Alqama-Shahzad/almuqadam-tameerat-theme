@@ -19,11 +19,16 @@ $eq_query = new WP_Query(
 );
 
 $fallback_photos = array(
-	'Earthmoving'         => AMT_THEME_URI . '/assets/images/excavator-site.jpg',
+	'Earthmoving'         => AMT_THEME_URI . '/assets/images/equipment/equip-dozer.jpg',
 	'Excavation'          => AMT_THEME_URI . '/assets/images/excavator-site.jpg',
-	'Paving & Compaction' => AMT_THEME_URI . '/assets/images/project-infrastructure.jpg',
-	'Haulage & Concrete'  => AMT_THEME_URI . '/assets/images/tower-crane-site.jpg',
+	'Paving & Compaction' => AMT_THEME_URI . '/assets/images/equipment/equip-roller.jpg',
+	'Haulage & Concrete'  => AMT_THEME_URI . '/assets/images/project-infrastructure.jpg',
 );
+
+$seed_photo_lookup = array();
+foreach ( amt_get_seed_equipment_data() as $s_eq ) {
+	$seed_photo_lookup[ strtoupper( $s_eq['name'] ) ] = AMT_THEME_URI . '/assets/images/' . $s_eq['photo'];
+}
 
 $items = array();
 if ( $eq_query->have_posts() ) {
@@ -31,12 +36,18 @@ if ( $eq_query->have_posts() ) {
 		$eq_query->the_post();
 		$terms   = get_the_terms( get_the_ID(), 'amt_equipment_cat' );
 		$cat     = ( ! is_wp_error( $terms ) && ! empty( $terms ) ) ? $terms[0]->name : 'Heavy Machinery';
+		$title   = get_the_title();
 		$photo   = get_the_post_thumbnail_url( get_the_ID(), 'medium_large' );
 		if ( ! $photo ) {
-			$photo = isset( $fallback_photos[ $cat ] ) ? $fallback_photos[ $cat ] : AMT_THEME_URI . '/assets/images/excavator-site.jpg';
+			$upper = strtoupper( $title );
+			if ( isset( $seed_photo_lookup[ $upper ] ) ) {
+				$photo = $seed_photo_lookup[ $upper ];
+			} else {
+				$photo = isset( $fallback_photos[ $cat ] ) ? $fallback_photos[ $cat ] : AMT_THEME_URI . '/assets/images/equipment/equip-dozer.jpg';
+			}
 		}
 		$items[] = array(
-			'name'     => get_the_title(),
+			'name'     => $title,
 			'make'     => get_post_meta( get_the_ID(), '_amt_equipment_make', true ) ?: 'LOCAL / OWNED',
 			'category' => $cat,
 			'capacity' => get_post_meta( get_the_ID(), '_amt_equipment_capacity', true ) ?: 'Heavy Duty',
@@ -47,10 +58,9 @@ if ( $eq_query->have_posts() ) {
 	wp_reset_postdata();
 } else {
 	foreach ( amt_get_seed_equipment_data() as $e ) {
-		$cat           = $e['category'];
 		$e['capacity'] = 'Mobilization Ready';
 		$e['status']   = 'Available';
-		$e['photo']    = isset( $fallback_photos[ $cat ] ) ? $fallback_photos[ $cat ] : AMT_THEME_URI . '/assets/images/excavator-site.jpg';
+		$e['photo']    = AMT_THEME_URI . '/assets/images/' . $e['photo'];
 		$items[]       = $e;
 	}
 }
@@ -73,8 +83,8 @@ $view_toggle_on = amt_is_feature_enabled( 'enable_equipment_view_toggle' );
 				<span class="mono-label" id="fleet-count-label"><?php echo esc_html( count( $items ) ); ?> UNITS LISTED</span>
 				<?php if ( $view_toggle_on ) : ?>
 					<div class="view-toggle-group" role="group" aria-label="Switch fleet view mode">
-						<button type="button" class="view-toggle-btn is-active" data-fleet-view="table">Table View</button>
-						<button type="button" class="view-toggle-btn" data-fleet-view="grid">Grid View</button>
+						<button type="button" class="view-toggle-btn is-active" data-fleet-view="table"><?php echo amt_icon( 'table', 'amt-icon amt-icon--xs' ); ?> Table</button>
+						<button type="button" class="view-toggle-btn" data-fleet-view="grid"><?php echo amt_icon( 'grid', 'amt-icon amt-icon--xs' ); ?> Grid</button>
 					</div>
 				<?php endif; ?>
 			</div>

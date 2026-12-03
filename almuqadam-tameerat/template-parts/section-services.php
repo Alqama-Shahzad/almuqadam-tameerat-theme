@@ -15,6 +15,13 @@ $pillar_classes = array(
 	3 => 'pillar-bar pillar-bar--orange',
 	4 => 'pillar-bar pillar-bar--dark',
 );
+
+$service_icons = array(
+	1 => 'home',
+	2 => 'building',
+	3 => 'route',
+	4 => 'droplets',
+);
 ?>
 <section class="services-section" id="services">
 	<div class="container">
@@ -40,8 +47,9 @@ $pillar_classes = array(
 					<article class="service-row <?php echo 1 === $i ? 'is-active' : ''; ?>" data-service="<?php echo esc_attr( $idx ); ?>">
 						<div class="service-row-top">
 							<span class="service-num">0<?php echo esc_html( $i ); ?></span>
+							<span class="service-icon-badge"><?php echo amt_icon( $service_icons[ $i ], 'amt-icon amt-icon--sm' ); ?></span>
 							<h3 class="service-name"><?php echo esc_html( amt_get_option( "service_{$i}_title" ) ); ?></h3>
-							<span class="service-arrow" aria-hidden="true">↗</span>
+							<span class="service-arrow" aria-hidden="true"><?php echo amt_icon( 'arrow-up-right', 'amt-icon' ); ?></span>
 						</div>
 						<p class="service-desc"><?php echo esc_html( amt_get_option( "service_{$i}_desc" ) ); ?></p>
 						<?php if ( ! empty( $chips ) ) : ?>

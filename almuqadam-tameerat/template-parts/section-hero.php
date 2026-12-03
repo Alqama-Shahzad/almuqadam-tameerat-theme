@@ -41,15 +41,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<?php echo esc_html( amt_get_option( 'hero_subtitle' ) ); ?>
 			</p>
 			<div class="hero-cta-row hero-fade">
-				<a href="#projects" class="btn-pill btn-pill--primary magnetic-btn">
+				<a href="#projects" class="btn-pill btn-pill--primary">
 					<span><?php echo esc_html( amt_get_option( 'hero_primary_cta' ) ); ?></span>
-					<svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-						<path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-					</svg>
+					<?php echo amt_icon( 'arrow-right', 'amt-icon amt-icon--sm' ); ?>
 				</a>
-				<button type="button" class="btn-pill btn-pill--ghost magnetic-btn" data-open-quote>
+				<a href="<?php echo esc_url( amt_get_page_url( 'contact-us', '/contact-us/' ) ); ?>" class="btn-pill btn-pill--ghost">
 					<span><?php echo esc_html( amt_get_option( 'hero_secondary_cta' ) ); ?></span>
-				</button>
+				</a>
 			</div>
 		</div>
 

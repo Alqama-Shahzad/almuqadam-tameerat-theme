@@ -9,11 +9,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$phone     = (string) amt_get_option( 'office_phone' );
-$phone_tel = preg_replace( '/[^0-9+]/', '', $phone );
-$email     = amt_get_option( 'office_email' );
-$hr_email  = amt_get_option( 'hr_email' );
-$linkedin  = amt_get_option( 'linkedin_url' );
+$phone       = (string) amt_get_option( 'office_phone' );
+$phone_tel   = preg_replace( '/[^0-9+]/', '', $phone );
+$email       = amt_get_option( 'office_email' );
+$hr_email    = amt_get_option( 'hr_email' );
+$linkedin    = amt_get_option( 'linkedin_url' );
+$contact_url = amt_get_page_url( 'contact-us', '/contact-us/' );
+$logo_light  = AMT_THEME_URI . '/assets/images/brand/logo-light.webp';
 ?>
 </main>
 
@@ -23,11 +25,8 @@ $linkedin  = amt_get_option( 'linkedin_url' );
 		<div class="footer-grid">
 			<div class="footer-brand-col">
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="brand-logo brand-logo--light">
-					<span class="brand-emblem">
-						<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-							<path d="M6 34L20 6L34 34H27.2L20 19.4L12.8 34H6Z" fill="currentColor"/>
-							<path d="M15.5 34L20 24.5L24.5 34H15.5Z" fill="#EA580C"/>
-						</svg>
+					<span class="brand-emblem brand-emblem--img">
+						<img src="<?php echo esc_url( $logo_light ); ?>" alt="<?php echo esc_attr( amt_get_option( 'company_full' ) ); ?> logo" width="38" height="38" loading="lazy" />
 					</span>
 					<span class="brand-text">
 						<strong><?php echo esc_html( amt_get_option( 'company_name' ) ); ?></strong>
@@ -63,10 +62,10 @@ $linkedin  = amt_get_option( 'linkedin_url' );
 
 			<div class="footer-col">
 				<h4><?php esc_html_e( 'Contact Details', 'almuqadam-tameerat' ); ?></h4>
-				<p><?php echo nl2br( esc_html( amt_get_option( 'office_address' ) ) ); ?></p>
-				<a href="tel:<?php echo esc_attr( $phone_tel ); ?>"><?php echo esc_html( $phone ); ?></a>
-				<a href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?></a>
-				<a href="mailto:<?php echo esc_attr( $hr_email ); ?>">Careers: <?php echo esc_html( $hr_email ); ?></a>
+				<p class="footer-icon-row"><?php echo amt_icon( 'map-pin', 'amt-icon amt-icon--sm' ); ?><span><?php echo nl2br( esc_html( amt_get_option( 'office_address' ) ) ); ?></span></p>
+				<a href="tel:<?php echo esc_attr( $phone_tel ); ?>" class="footer-icon-row"><?php echo amt_icon( 'phone', 'amt-icon amt-icon--sm' ); ?><span><?php echo esc_html( $phone ); ?></span></a>
+				<a href="mailto:<?php echo esc_attr( $email ); ?>" class="footer-icon-row"><?php echo amt_icon( 'mail', 'amt-icon amt-icon--sm' ); ?><span><?php echo esc_html( $email ); ?></span></a>
+				<a href="mailto:<?php echo esc_attr( $hr_email ); ?>" class="footer-icon-row"><?php echo amt_icon( 'briefcase', 'amt-icon amt-icon--sm' ); ?><span>Careers: <?php echo esc_html( $hr_email ); ?></span></a>
 			</div>
 
 			<div class="footer-col">
@@ -74,7 +73,7 @@ $linkedin  = amt_get_option( 'linkedin_url' );
 				<?php if ( $linkedin ) : ?>
 					<a href="<?php echo esc_url( $linkedin ); ?>" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
 				<?php endif; ?>
-				<button type="button" class="footer-quote-link" data-open-quote><?php esc_html_e( 'Request Tender / Quote ↗', 'almuqadam-tameerat' ); ?></button>
+				<a href="<?php echo esc_url( $contact_url ); ?>"><?php esc_html_e( 'Request Tender / Quote ↗', 'almuqadam-tameerat' ); ?></a>
 				<?php if ( amt_is_feature_enabled( 'enable_company_profile' ) && amt_get_option( 'company_profile_url' ) ) : ?>
 					<a href="<?php echo esc_url( amt_get_option( 'company_profile_url' ) ); ?>" target="_blank" rel="noopener noreferrer" download>
 						<?php echo esc_html( amt_get_option( 'company_profile_label' ) ?: 'Download Company Profile (PDF)' ); ?> ↓

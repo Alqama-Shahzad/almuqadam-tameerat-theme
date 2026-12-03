@@ -137,26 +137,26 @@ function amt_get_seed_projects_data() {
 }
 
 /**
- * Canonical 16 Heavy Machinery & Equipment Dataset
+ * Canonical 16 Heavy Machinery & Equipment Dataset (exact official client inventory + matched visuals)
  */
 function amt_get_seed_equipment_data() {
 	return array(
-		array( 'name' => 'DOZER D-85', 'make' => 'KOMATSU', 'category' => 'Earthmoving' ),
-		array( 'name' => 'DOZER D-4', 'make' => 'CATERPILLAR', 'category' => 'Earthmoving' ),
-		array( 'name' => 'EXCAVATOR EX-200', 'make' => 'HITACHI', 'category' => 'Excavation' ),
-		array( 'name' => 'EXCAVATOR EX-100', 'make' => 'DAEWOO', 'category' => 'Excavation' ),
-		array( 'name' => 'FRONT END LOADER-996', 'make' => 'CATERPILLAR', 'category' => 'Earthmoving' ),
-		array( 'name' => 'MOTOR GRADER 500', 'make' => 'KOMATSU', 'category' => 'Paving & Compaction' ),
-		array( 'name' => 'ROAD ROLLER 8 TON', 'make' => 'KAWASAKI', 'category' => 'Paving & Compaction' ),
-		array( 'name' => 'SHEEP FOOT ROLLER', 'make' => 'LOCAL WITH TRACTOR', 'category' => 'Paving & Compaction' ),
-		array( 'name' => 'TANDEM ROLLER', 'make' => 'DYNAPAC', 'category' => 'Paving & Compaction' ),
-		array( 'name' => 'CONCRETE MIXER MACHINE', 'make' => 'LOCAL', 'category' => 'Haulage & Concrete' ),
-		array( 'name' => 'SCRAPER', 'make' => 'LOCAL', 'category' => 'Earthmoving' ),
-		array( 'name' => 'TRUCK', 'make' => 'LOCAL', 'category' => 'Haulage & Concrete' ),
-		array( 'name' => 'DUMPERS', 'make' => 'HINO & NISSAN', 'category' => 'Haulage & Concrete' ),
-		array( 'name' => 'TRACTOR WITH TROLLEY', 'make' => 'BELARUS', 'category' => 'Haulage & Concrete' ),
-		array( 'name' => 'TRACTOR WITH BLADE', 'make' => 'BELARUS', 'category' => 'Earthmoving' ),
-		array( 'name' => 'SHUTTERING PLATES', 'make' => 'LOCAL', 'category' => 'Haulage & Concrete' ),
+		array( 'name' => 'DOZER D-85', 'make' => 'KOMATSU', 'category' => 'Earthmoving', 'photo' => 'equipment/equip-dozer.jpg' ),
+		array( 'name' => 'DOZER D-4', 'make' => 'CATERPILLAR', 'category' => 'Earthmoving', 'photo' => 'equipment/equip-dozer.jpg' ),
+		array( 'name' => 'EXCAVATOR EX-200', 'make' => 'HITACHI', 'category' => 'Excavation', 'photo' => 'excavator-site.jpg' ),
+		array( 'name' => 'EXCAVATOR EX-100', 'make' => 'DAEWOO', 'category' => 'Excavation', 'photo' => 'excavator-site.jpg' ),
+		array( 'name' => 'FRONT END LOADER-996', 'make' => 'CATERPILLAR', 'category' => 'Earthmoving', 'photo' => 'equipment/equip-loader.jpg' ),
+		array( 'name' => 'MOTOR GRADER 500', 'make' => 'KOMATSU', 'category' => 'Paving & Compaction', 'photo' => 'equipment/equip-loader.jpg' ),
+		array( 'name' => 'ROAD ROLLER 8 TON', 'make' => 'KAWASAKI', 'category' => 'Paving & Compaction', 'photo' => 'equipment/equip-roller.jpg' ),
+		array( 'name' => 'SHEEP FOOT ROLLER', 'make' => 'LOCAL WITH TRACTOR', 'category' => 'Paving & Compaction', 'photo' => 'equipment/equip-roller.jpg' ),
+		array( 'name' => 'TANDEM ROLLER', 'make' => 'DYNAPAC', 'category' => 'Paving & Compaction', 'photo' => 'equipment/equip-roller.jpg' ),
+		array( 'name' => 'CONCRETE MIXER MACHINE', 'make' => 'LOCAL', 'category' => 'Haulage & Concrete', 'photo' => 'tower-crane-site.jpg' ),
+		array( 'name' => 'SCRAPER', 'make' => 'LOCAL', 'category' => 'Earthmoving', 'photo' => 'equipment/equip-dozer.jpg' ),
+		array( 'name' => 'TRUCK', 'make' => 'LOCAL', 'category' => 'Haulage & Concrete', 'photo' => 'project-infrastructure.jpg' ),
+		array( 'name' => 'DUMPERS', 'make' => 'HINO & NISSAN', 'category' => 'Haulage & Concrete', 'photo' => 'project-infrastructure.jpg' ),
+		array( 'name' => 'TRACTOR WITH TROLLEY', 'make' => 'BELARUS', 'category' => 'Haulage & Concrete', 'photo' => 'equipment/equip-loader.jpg' ),
+		array( 'name' => 'TRACTOR WITH BLADE', 'make' => 'BELARUS', 'category' => 'Earthmoving', 'photo' => 'equipment/equip-dozer.jpg' ),
+		array( 'name' => 'SHUTTERING PLATES', 'make' => 'LOCAL', 'category' => 'Haulage & Concrete', 'photo' => 'tower-crane-site.jpg' ),
 	);
 }
 
@@ -318,16 +318,26 @@ function amt_run_demo_seeder_action() {
 			if ( $thumb_id ) {
 				set_post_thumbnail( $pid, $thumb_id );
 			}
-			// Seed demo Gallery & Before/After comparison on the first two featured projects
-			if ( 0 === $idx ) {
-				$g1 = amt_import_bundled_image( 'project-institutional.jpg' );
-				$g2 = amt_import_bundled_image( 'tower-crane-site.jpg' );
-				$g3 = amt_import_bundled_image( 'hero-construction.jpg' );
-				$gallery_ids = array_filter( array( $g1, $g2, $g3 ) );
-				if ( ! empty( $gallery_ids ) ) {
-					update_post_meta( $pid, '_amt_project_gallery', implode( ',', $gallery_ids ) );
+			// Seed multi-image gallery on all projects so /projects/ card sliders work out of the box
+			$g_pool = array();
+			if ( 'Buildings' === $proj['category'] ) {
+				$g_pool = array( 'project-institutional.jpg', 'tower-crane-site.jpg', 'hero-construction.jpg' );
+			} elseif ( 'Roads & Civil' === $proj['category'] ) {
+				$g_pool = array( 'project-infrastructure.jpg', 'equipment/equip-roller.jpg', 'equipment/equip-dozer.jpg' );
+			} else {
+				$g_pool = array( 'excavator-site.jpg', 'equipment/equip-loader.jpg', 'project-infrastructure.jpg' );
+			}
+			$gallery_ids = array();
+			foreach ( $g_pool as $g_file ) {
+				$gid = amt_import_bundled_image( $g_file );
+				if ( $gid ) {
+					$gallery_ids[] = $gid;
 				}
-			} elseif ( 1 === $idx ) {
+			}
+			if ( ! empty( $gallery_ids ) ) {
+				update_post_meta( $pid, '_amt_project_gallery', implode( ',', array_unique( $gallery_ids ) ) );
+			}
+			if ( 1 === $idx ) {
 				$before_id = amt_import_bundled_image( 'excavator-site.jpg' );
 				$after_id  = amt_import_bundled_image( 'project-infrastructure.jpg' );
 				if ( $before_id && $after_id ) {
@@ -335,19 +345,12 @@ function amt_run_demo_seeder_action() {
 					update_post_meta( $pid, '_amt_project_after_img', wp_get_attachment_url( $after_id ) );
 					update_post_meta( $pid, '_amt_project_before_label', 'Before — Excavation & Sub-Base' );
 					update_post_meta( $pid, '_amt_project_after_label', 'After — Completed Premix Asphalt' );
-					update_post_meta( $pid, '_amt_project_gallery', implode( ',', array( $before_id, $after_id ) ) );
 				}
 			}
 		}
 	}
 
-	// 2. Seed 16 Equipment Items (with default machine photos & availability status)
-	$equip_photo_map = array(
-		'Earthmoving'         => 'excavator-site.jpg',
-		'Excavation'          => 'excavator-site.jpg',
-		'Paving & Compaction' => 'project-infrastructure.jpg',
-		'Haulage & Concrete'  => 'tower-crane-site.jpg',
-	);
+	// 2. Seed 16 Official Equipment Items (with matched theme-colored machinery photos)
 	foreach ( amt_get_seed_equipment_data() as $idx => $eq ) {
 		$eid = amt_find_post_by_title( $eq['name'], 'amt_equipment' );
 		if ( ! $eid ) {
@@ -364,7 +367,7 @@ function amt_run_demo_seeder_action() {
 			update_post_meta( $eid, '_amt_equipment_make', $eq['make'] );
 			update_post_meta( $eid, '_amt_equipment_status', 'Available' );
 			wp_set_object_terms( $eid, array( $eq['category'] ), 'amt_equipment_cat' );
-			$eq_img_file = isset( $equip_photo_map[ $eq['category'] ] ) ? $equip_photo_map[ $eq['category'] ] : 'excavator-site.jpg';
+			$eq_img_file = ! empty( $eq['photo'] ) ? $eq['photo'] : 'equipment/equip-dozer.jpg';
 			$eq_img_id   = amt_import_bundled_image( $eq_img_file );
 			if ( $eq_img_id ) {
 				set_post_thumbnail( $eid, $eq_img_id );

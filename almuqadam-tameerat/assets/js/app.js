@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AL-MUQADAM TAMEERAT (PVT) LTD — WORDPRESS GSAP + LENIS + AJAX INTERACTIONS
+   AL-MUQADAM TAMEERAT (PVT) LTD — HIGH-PERFORMANCE 60FPS GSAP + LENIS + UI
    ========================================================================== */
 
 (() => {
@@ -12,16 +12,16 @@
   const SECTOR_INFO = DATA.sectors || {};
   const SERVICE_META = Array.isArray(DATA.services) ? DATA.services : [];
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
 
-  // -------------------- LENIS SMOOTH SCROLL + GSAP TICKER --------------------
+  // -------------------- LIGHTWEIGHT LENIS SMOOTH SCROLL (DESKTOP ONLY) --------------------
   let lenis = null;
   const smoothScrollEnabled = FEATURES.smoothScroll !== false;
-  if (smoothScrollEnabled && !prefersReducedMotion && typeof Lenis !== 'undefined') {
+  if (smoothScrollEnabled && !prefersReducedMotion && !isTouchDevice && typeof Lenis !== 'undefined') {
     lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.12,
       smoothWheel: true,
-      touchMultiplier: 1.5
+      wheelMultiplier: 1.0
     });
 
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
@@ -49,26 +49,33 @@
       e.preventDefault();
       closeMobileDrawer();
       if (lenis) {
-        lenis.scrollTo(targetEl, { offset: -70 });
+        lenis.scrollTo(targetEl, { offset: -76 });
       } else {
         targetEl.scrollIntoView({ behavior: 'smooth' });
       }
     });
   });
 
-  // -------------------- HEADER HIDE ON SCROLL DOWN --------------------
+  // -------------------- HEADER HIDE ON SCROLL DOWN (PASSIVE & THROTTLED) --------------------
   const siteHeader = document.getElementById('site-header');
   let lastScrollY = window.scrollY;
+  let scrollTicking = false;
+
   window.addEventListener(
     'scroll',
     () => {
-      const currentY = window.scrollY;
-      if (currentY > 140 && currentY > lastScrollY) {
-        siteHeader?.classList.add('is-hidden');
-      } else {
-        siteHeader?.classList.remove('is-hidden');
-      }
-      lastScrollY = currentY;
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        const currentY = window.scrollY;
+        if (currentY > 150 && currentY > lastScrollY + 4) {
+          siteHeader?.classList.add('is-hidden');
+        } else if (currentY < lastScrollY - 4 || currentY <= 150) {
+          siteHeader?.classList.remove('is-hidden');
+        }
+        lastScrollY = currentY;
+        scrollTicking = false;
+      });
     },
     { passive: true }
   );
@@ -93,127 +100,111 @@
     document.body.classList.toggle('is-locked', Boolean(isOpen));
   });
 
-  // -------------------- SUBTLE MAGNETIC BUTTONS --------------------
-  const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (!prefersReducedMotion && hasFinePointer && typeof gsap !== 'undefined') {
-    document.querySelectorAll('.magnetic-btn').forEach((btn) => {
-      btn.addEventListener('mousemove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const relX = e.clientX - rect.left - rect.width / 2;
-        const relY = e.clientY - rect.top - rect.height / 2;
-        gsap.to(btn, { x: relX * 0.16, y: relY * 0.16, duration: 0.35, ease: 'power2.out' });
-      });
-      btn.addEventListener('mouseleave', () => {
-        gsap.to(btn, { x: 0, y: 0, duration: 0.45, ease: 'elastic.out(1, 0.5)' });
+  // -------------------- GPU-COMPOSITED GSAP ANIMATIONS + STACKED PROJECT CARDS --------------------
+  let stackMatchMedia = null;
+
+  function setupStackedProjectCards() {
+    if (prefersReducedMotion || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+      return;
+    }
+
+    const wrap = document.querySelector('#projects-grid.projects-stack-wrap');
+    if (!wrap) return;
+
+    if (stackMatchMedia) {
+      stackMatchMedia.revert();
+    }
+
+    if (wrap.classList.contains('is-filtered')) {
+      return;
+    }
+
+    const cards = Array.from(wrap.querySelectorAll('.project-stack-card:not(.is-hidden)'));
+    if (cards.length < 2) return;
+
+    stackMatchMedia = gsap.matchMedia();
+    stackMatchMedia.add('(min-width: 960px)', () => {
+      cards.forEach((card, idx) => {
+        const nextCard = cards[idx + 1];
+        if (!nextCard) return;
+
+        gsap.to(card, {
+          scale: 0.94,
+          opacity: 0.82,
+          ease: 'none',
+          force3D: true,
+          scrollTrigger: {
+            trigger: nextCard,
+            start: 'top 82%',
+            end: 'top 22%',
+            scrub: true
+          }
+        });
       });
     });
   }
 
-  // -------------------- GSAP TIMELINES --------------------
   function initAnimations() {
     if (prefersReducedMotion || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
       return;
     }
 
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
-    // Scroll progress bar
-    if (document.querySelector('.scroll-progress-bar')) {
-      gsap.to('.scroll-progress-bar', {
+    // Scroll progress bar (pure GPU scaleX)
+    const progressBar = document.querySelector('.scroll-progress-bar');
+    if (progressBar) {
+      gsap.to(progressBar, {
         scaleX: 1,
         ease: 'none',
+        force3D: true,
         scrollTrigger: {
           trigger: document.body,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: 0.2
+          scrub: 0.15
         }
       });
     }
 
-    // Immediate Hero Entrance Timeline
+    // Hero Entrance
     const heroLines = document.querySelectorAll('.hero-title .line-inner');
     const heroFades = document.querySelectorAll('.hero-fade');
     if (heroLines.length) {
       const tl = gsap.timeline();
       tl.from(heroLines, {
-        yPercent: 105,
-        duration: 0.85,
-        stagger: 0.1,
-        ease: 'expo.out'
+        yPercent: 100,
+        duration: 0.78,
+        stagger: 0.08,
+        ease: 'expo.out',
+        force3D: true
       }).from(
         heroFades,
         {
-          y: 22,
+          y: 18,
           opacity: 0,
-          duration: 0.7,
-          stagger: 0.07,
-          ease: 'power3.out'
+          duration: 0.6,
+          stagger: 0.05,
+          ease: 'power3.out',
+          force3D: true
         },
-        '-=0.5'
+        '-=0.45'
       );
     }
 
-    // Hero Background Parallax Scrub
-    const heroBg = document.querySelector('.hero-bg-img');
-    if (heroBg) {
-      gsap.to(heroBg, {
-        yPercent: 12,
-        scale: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true
-        }
-      });
-    }
-
-    // Parallax Images
-    document.querySelectorAll('.parallax-img').forEach((img) => {
-      gsap.fromTo(
-        img,
-        { yPercent: -7 },
-        {
-          yPercent: 7,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: img.parentElement,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true
-          }
-        }
-      );
-    });
-
-    // Reveal-Up Elements
+    // Lightweight GPU-only Reveal-Up
     document.querySelectorAll('.reveal-up').forEach((el) => {
       gsap.from(el, {
-        y: 34,
+        y: 22,
         opacity: 0,
-        duration: 0.82,
-        ease: 'power3.out',
+        duration: 0.65,
+        ease: 'power2.out',
+        force3D: true,
+        clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: el,
-          start: 'top 88%',
-          once: true
-        }
-      });
-    });
-
-    // Clip-Path Reveals
-    document.querySelectorAll('.reveal-clip').forEach((el) => {
-      gsap.from(el, {
-        clipPath: 'inset(8% 0% 8% 0% round 24px)',
-        opacity: 0,
-        y: 30,
-        duration: 0.9,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 86%',
+          start: 'top 90%',
           once: true
         }
       });
@@ -229,12 +220,12 @@
 
       ScrollTrigger.create({
         trigger: numEl,
-        start: 'top 90%',
+        start: 'top 92%',
         once: true,
         onEnter: () => {
           gsap.to(obj, {
             val: target,
-            duration: 1.35,
+            duration: 1.1,
             ease: 'power2.out',
             onUpdate: () => {
               const rounded = Math.round(obj.val);
@@ -245,6 +236,9 @@
         }
       });
     });
+
+    // Homepage Stacked Project Cards
+    setupStackedProjectCards();
   }
 
   initAnimations();
@@ -298,6 +292,7 @@
   // -------------------- PROJECT CATEGORY FILTER --------------------
   const filterChips = document.querySelectorAll('.filter-chip');
   const projectCards = document.querySelectorAll('.project-card[data-category]');
+  const stackWrap = document.querySelector('#projects-grid.projects-stack-wrap');
 
   filterChips.forEach((chip) => {
     chip.addEventListener('click', () => {
@@ -310,10 +305,76 @@
         card.classList.toggle('is-hidden', !show);
       });
 
+      if (stackWrap) {
+        stackWrap.classList.toggle('is-filtered', filter !== 'all');
+        setupStackedProjectCards();
+      }
+
       if (typeof ScrollTrigger !== 'undefined') {
         ScrollTrigger.refresh();
       }
     });
+  });
+
+  // -------------------- PROJECTS PAGE SWIPEABLE CARD SLIDERS --------------------
+  document.querySelectorAll('[data-card-slider]').forEach((slider) => {
+    const track = slider.querySelector('[data-card-track]');
+    const prevBtn = slider.querySelector('[data-card-prev]');
+    const nextBtn = slider.querySelector('[data-card-next]');
+    const dots = Array.from(slider.querySelectorAll('.card-dot'));
+    const counter = slider.querySelector('[data-card-counter]');
+    const total = dots.length;
+    if (!track || total < 2) return;
+
+    function getCurrentIndex() {
+      const w = track.clientWidth || 1;
+      return Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / w)));
+    }
+
+    function updateIndicators(idx) {
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+      if (counter) counter.textContent = `${idx + 1} / ${total}`;
+    }
+
+    function scrollToSlide(idx) {
+      const wrapped = (idx + total) % total;
+      track.scrollTo({ left: wrapped * track.clientWidth, behavior: 'smooth' });
+      updateIndicators(wrapped);
+    }
+
+    prevBtn?.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      scrollToSlide(getCurrentIndex() - 1);
+    });
+
+    nextBtn?.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      scrollToSlide(getCurrentIndex() + 1);
+    });
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        scrollToSlide(i);
+      });
+    });
+
+    let rafLock = false;
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (rafLock) return;
+        rafLock = true;
+        requestAnimationFrame(() => {
+          updateIndicators(getCurrentIndex());
+          rafLock = false;
+        });
+      },
+      { passive: true }
+    );
   });
 
   // -------------------- LIVE EQUIPMENT SEARCH + GRID/TABLE VIEW TOGGLE (/equipments/) --------------------
@@ -355,6 +416,26 @@
       viewToggleBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
       equipmentTableView?.classList.toggle('is-hidden', mode !== 'table');
       equipmentGridView?.classList.toggle('is-hidden', mode !== 'grid');
+    });
+  });
+
+  // -------------------- CAREERS QUICK APPLY PRE-FILL --------------------
+  document.querySelectorAll('[data-quick-apply]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const roleVal = btn.dataset.quickApply || '';
+      const roleInput = document.getElementById('c-role');
+      const applyCard = document.getElementById('career-apply-card');
+      if (roleInput) {
+        roleInput.value = roleVal;
+      }
+      if (applyCard) {
+        if (lenis) {
+          lenis.scrollTo(applyCard, { offset: -95 });
+        } else {
+          applyCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        setTimeout(() => roleInput?.focus(), 450);
+      }
     });
   });
 
@@ -421,7 +502,7 @@
     });
   }
 
-  // -------------------- SECURE WORDPRESS AJAX FORM SUBMISSION --------------------
+  // -------------------- SECURE WORDPRESS AJAX INLINE FORMS (/contact-us/ & /careers/) --------------------
   function escapeHtml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -434,7 +515,6 @@
     const submitBtn = formEl.querySelector('button[type="submit"]');
     const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
 
-    // Client-side 5MB check for optional attachments
     const fileInput = formEl.querySelector('input[type="file"]');
     if (fileInput && fileInput.files && fileInput.files[0]) {
       if (fileInput.files[0].size > 5 * 1024 * 1024) {
@@ -483,7 +563,6 @@
     }
   }
 
-  // Bind inline forms (/contact-us/ & /careers/)
   document.querySelectorAll('.amt-ajax-form').forEach((form) => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -492,7 +571,7 @@
     });
   });
 
-  // -------------------- SHARED MODALS (Projects, Fleet, Quote Form) --------------------
+  // -------------------- DIRECTORY MODALS (Projects List & Fleet Schedule Only) --------------------
   const modalBackdrop = document.getElementById('modal-backdrop');
   const modalEyebrow = document.getElementById('modal-eyebrow');
   const modalTitle = document.getElementById('modal-title');
@@ -549,67 +628,5 @@
       `
     ).join('');
     openModal('OWNED ASSET INVENTORY', `${ALL_EQUIPMENT.length} Machinery & Equipment Units`, `<div class="modal-list">${itemsHtml}</div>`);
-  });
-
-  document.querySelectorAll('[data-open-quote]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      closeMobileDrawer();
-      const uploadFieldHtml = FEATURES.fileUploads
-        ? `
-          <div class="form-field">
-            <label for="q-file">Attach BOQ / Tender Document (Optional — PDF, DOCX, XLSX, max 5MB)</label>
-            <input id="q-file" name="attachment" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx" class="amt-file-input" />
-          </div>
-        `
-        : '';
-
-      const formHtml = `
-        <form class="quote-form" id="quote-inquiry-form" data-source="Quote Consultation Modal" enctype="multipart/form-data">
-          <input type="text" name="website_hp" value="" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true" />
-          <div class="quote-form-row">
-            <div class="form-field">
-              <label for="q-name">Full Name *</label>
-              <input id="q-name" name="name" type="text" required placeholder="e.g. Tariq Mahmood" />
-            </div>
-            <div class="form-field">
-              <label for="q-phone">Phone / WhatsApp *</label>
-              <input id="q-phone" name="phone" type="tel" required placeholder="+92-300-0000000" />
-            </div>
-          </div>
-          <div class="quote-form-row">
-            <div class="form-field">
-              <label for="q-email">Email Address *</label>
-              <input id="q-email" name="email" type="email" required placeholder="name@company.com" />
-            </div>
-            <div class="form-field">
-              <label for="q-sector">Project Category</label>
-              <select id="q-sector" name="sector">
-                <option>Commercial / Institutional Building</option>
-                <option>Residential / Housing Society</option>
-                <option>Roads &amp; Civil Infrastructure</option>
-                <option>Water Supply / HT Electrical</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-field">
-            <label for="q-msg">Project Scope &amp; Location *</label>
-            <textarea id="q-msg" name="message" rows="4" required placeholder="Share project location (Islamabad / Rawalpindi / Other), estimated timeline, and scope..."></textarea>
-          </div>
-          ${uploadFieldHtml}
-          <button type="submit" class="btn-pill btn-pill--accent" style="justify-self:start;">
-            <span>Submit Consultation Request</span>
-          </button>
-          <div id="modal-form-feedback" class="amt-form-feedback" aria-live="polite"></div>
-        </form>
-      `;
-      openModal('AL-MUQADAM TAMEERAT', 'Request Project Consultation', formHtml);
-
-      const modalForm = document.getElementById('quote-inquiry-form');
-      const modalFeedback = document.getElementById('modal-form-feedback');
-      modalForm?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        submitAjaxForm(modalForm, modalFeedback);
-      });
-    });
   });
 })();

@@ -1,6 +1,6 @@
 <?php
 /**
- * Site Header — Floating Glassmorphic Pill Navbar & Mobile Drawer
+ * Site Header — Floating Glassmorphic Pill Navbar, Brand Logo & Active Nav State
  *
  * @package AlMuqadamTameerat
  */
@@ -8,6 +8,9 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+$contact_url = amt_get_page_url( 'contact-us', '/contact-us/' );
+$logo_light  = AMT_THEME_URI . '/assets/images/brand/logo-light.webp';
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -23,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="scroll-progress-bar"></div>
 </div>
 
-<!-- Floating Glassmorphic Pill Header -->
+<!-- Floating Pill Header -->
 <header class="site-header" id="site-header">
 	<div class="header-inner">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="brand-logo" aria-label="<?php echo esc_attr( amt_get_option( 'company_full' ) ); ?> Home">
@@ -34,11 +37,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 				?>
 				<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php echo esc_attr( amt_get_option( 'company_full' ) ); ?>" class="brand-custom-logo" />
 			<?php else : ?>
-				<span class="brand-emblem">
-					<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-						<path d="M6 34L20 6L34 34H27.2L20 19.4L12.8 34H6Z" fill="currentColor"/>
-						<path d="M15.5 34L20 24.5L24.5 34H15.5Z" fill="#EA580C"/>
-					</svg>
+				<span class="brand-emblem brand-emblem--img">
+					<img src="<?php echo esc_url( $logo_light ); ?>" alt="<?php echo esc_attr( amt_get_option( 'company_full' ) ); ?> logo" width="36" height="36" />
 				</span>
 				<span class="brand-text">
 					<strong><?php echo esc_html( amt_get_option( 'company_name' ) ); ?></strong>
@@ -60,20 +60,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 					)
 				);
 			} else {
+				echo '<ul class="desktop-nav-list">';
 				foreach ( amt_get_default_nav_items() as $item ) {
-					echo '<a href="' . esc_url( $item['url'] ) . '" class="nav-link">' . esc_html( $item['label'] ) . '</a>';
+					$active_cls = ! empty( $item['active'] ) ? ' is-active' : '';
+					echo '<li><a href="' . esc_url( $item['url'] ) . '" class="nav-link' . esc_attr( $active_cls ) . '">' . esc_html( $item['label'] ) . '</a></li>';
 				}
+				echo '</ul>';
 			}
 			?>
 		</nav>
 
 		<div class="header-actions">
-			<button type="button" class="btn-pill btn-pill--accent magnetic-btn" data-open-quote>
+			<a href="<?php echo esc_url( $contact_url ); ?>" class="btn-pill btn-pill--accent">
 				<span><?php echo esc_html( amt_get_option( 'header_cta_text' ) ); ?></span>
-				<svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-					<path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-				</svg>
-			</button>
+				<?php echo amt_icon( 'arrow-up-right', 'amt-icon amt-icon--sm' ); ?>
+			</a>
 			<button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="<?php esc_attr_e( 'Open menu', 'almuqadam-tameerat' ); ?>" aria-expanded="false">
 				<span></span>
 				<span></span>
@@ -88,15 +89,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="mobile-drawer-links">
 			<?php
 			$mobile_links = array();
+			$current_url  = trailingslashit( home_url( add_query_arg( array(), $GLOBALS['wp']->request ) ) );
 			if ( has_nav_menu( 'primary' ) ) {
 				$locations = get_nav_menu_locations();
 				if ( ! empty( $locations['primary'] ) ) {
 					$menu_items = wp_get_nav_menu_items( $locations['primary'] );
 					if ( is_array( $menu_items ) ) {
 						foreach ( $menu_items as $m_item ) {
+							$is_curr = ( trailingslashit( (string) $m_item->url ) === $current_url );
+							if ( ! $is_curr && is_singular( 'amt_project' ) && false !== stripos( (string) $m_item->url, '/projects' ) ) {
+								$is_curr = true;
+							}
 							$mobile_links[] = array(
-								'label' => $m_item->title,
-								'url'   => $m_item->url,
+								'label'  => $m_item->title,
+								'url'    => $m_item->url,
+								'active' => $is_curr,
 							);
 						}
 					}
@@ -106,8 +113,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 				$mobile_links = amt_get_default_nav_items();
 			}
 			foreach ( $mobile_links as $index => $m_link ) :
+				$m_active = ! empty( $m_link['active'] ) ? ' is-active' : '';
 				?>
-				<a href="<?php echo esc_url( $m_link['url'] ); ?>" class="mobile-link">
+				<a href="<?php echo esc_url( $m_link['url'] ); ?>" class="mobile-link<?php echo esc_attr( $m_active ); ?>">
 					<span><?php echo esc_html( str_pad( (string) ( $index + 1 ), 2, '0', STR_PAD_LEFT ) ); ?></span>
 					<?php echo esc_html( $m_link['label'] ); ?>
 				</a>
@@ -115,9 +123,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 		<div class="mobile-drawer-meta">
 			<p><?php echo esc_html( amt_get_option( 'office_title' ) ); ?> • <?php echo esc_html( amt_get_option( 'office_phone' ) ); ?></p>
-			<button type="button" class="btn-pill btn-pill--accent" data-open-quote>
-				<?php echo esc_html( amt_get_option( 'header_cta_text' ) ); ?>
-			</button>
+			<a href="<?php echo esc_url( $contact_url ); ?>" class="btn-pill btn-pill--accent">
+				<span><?php echo esc_html( amt_get_option( 'header_cta_text' ) ); ?></span>
+				<?php echo amt_icon( 'arrow-up-right', 'amt-icon amt-icon--sm' ); ?>
+			</a>
 		</div>
 	</div>
 </div>

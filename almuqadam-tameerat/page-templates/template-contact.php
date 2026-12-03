@@ -27,21 +27,21 @@ $uploads_on   = amt_is_feature_enabled( 'enable_file_uploads' );
 	<div class="container contact-page-grid">
 		<div class="contact-info-stack">
 			<div class="contact-info-card">
-				<span class="mono-label accent-text">HEADQUARTERS</span>
+				<span class="mono-label accent-text icon-meta-label"><?php echo amt_icon( 'map-pin', 'amt-icon amt-icon--xs' ); ?> HEADQUARTERS</span>
 				<h3><?php echo esc_html( amt_get_option( 'office_title' ) ); ?></h3>
 				<p><?php echo nl2br( esc_html( amt_get_option( 'office_address' ) ) ); ?></p>
 				<?php if ( $office_hours ) : ?>
-					<p style="margin-top:0.6rem;"><strong>Office Hours:</strong> <?php echo esc_html( $office_hours ); ?></p>
+					<p class="contact-inline-meta"><?php echo amt_icon( 'clock', 'amt-icon amt-icon--sm accent-text' ); ?> <span><strong>Office Hours:</strong> <?php echo esc_html( $office_hours ); ?></span></p>
 				<?php endif; ?>
 			</div>
 			<div class="contact-info-card">
-				<span class="mono-label accent-text">DIRECT COMMUNICATIONS</span>
-				<p><strong>Phone:</strong> <a href="tel:<?php echo esc_attr( $phone_tel ); ?>"><?php echo esc_html( $phone ); ?></a></p>
-				<p><strong>General &amp; Tenders:</strong> <a href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?></a></p>
-				<p><strong>HR &amp; Careers:</strong> <a href="mailto:<?php echo esc_attr( $hr_email ); ?>"><?php echo esc_html( $hr_email ); ?></a></p>
+				<span class="mono-label accent-text icon-meta-label"><?php echo amt_icon( 'phone', 'amt-icon amt-icon--xs' ); ?> DIRECT COMMUNICATIONS</span>
+				<p class="contact-inline-meta"><?php echo amt_icon( 'phone', 'amt-icon amt-icon--sm' ); ?> <span><strong>Phone:</strong> <a href="tel:<?php echo esc_attr( $phone_tel ); ?>"><?php echo esc_html( $phone ); ?></a></span></p>
+				<p class="contact-inline-meta"><?php echo amt_icon( 'mail', 'amt-icon amt-icon--sm' ); ?> <span><strong>General &amp; Tenders:</strong> <a href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?></a></span></p>
+				<p class="contact-inline-meta"><?php echo amt_icon( 'briefcase', 'amt-icon amt-icon--sm' ); ?> <span><strong>HR &amp; Careers:</strong> <a href="mailto:<?php echo esc_attr( $hr_email ); ?>"><?php echo esc_html( $hr_email ); ?></a></span></p>
 			</div>
 			<div class="contact-info-card">
-				<span class="mono-label accent-text">OPERATIONAL REGIONS</span>
+				<span class="mono-label accent-text icon-meta-label"><?php echo amt_icon( 'globe', 'amt-icon amt-icon--xs' ); ?> OPERATIONAL REGIONS</span>
 				<p><?php echo esc_html( amt_get_option( 'service_regions' ) ); ?> &amp; Nationwide Mobilization</p>
 			</div>
 		</div>

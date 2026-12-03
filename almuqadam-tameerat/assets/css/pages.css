@@ -566,6 +566,347 @@ body.admin-bar .scroll-progress {
   cursor: pointer;
 }
 
+/* ==================== ARCHITECTURAL SVG ICONS ==================== */
+.amt-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.amt-icon--sm {
+  width: 16px;
+  height: 16px;
+}
+
+.amt-icon--xs {
+  width: 14px;
+  height: 14px;
+}
+
+.icon-meta-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.footer-icon-row {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.footer-icon-row .amt-icon {
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.service-icon-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-dark);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.process-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.process-step-head .step-index {
+  margin-bottom: 0;
+}
+
+.process-step-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  color: var(--text-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==================== PROJECTS PAGE SWIPEABLE CARD SLIDER ==================== */
+.amt-card-slider {
+  position: relative;
+  height: 245px;
+  overflow: hidden;
+  background: var(--bg-dark);
+}
+
+.amt-card-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.amt-card-track::-webkit-scrollbar {
+  display: none;
+}
+
+.amt-card-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+}
+
+.amt-card-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-slide-counter {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(14, 14, 16, 0.82);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  pointer-events: none;
+}
+
+.card-slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(14, 14, 16, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.card-slider-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.card-slider-btn--prev {
+  left: 0.65rem;
+}
+
+.card-slider-btn--next {
+  right: 0.65rem;
+}
+
+.card-slider-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 0.7rem;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.28rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: rgba(14, 14, 16, 0.68);
+  z-index: 3;
+}
+
+.card-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.card-dot.is-active {
+  background: var(--accent);
+  transform: scale(1.25);
+}
+
+.portfolio-card-link {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+/* ==================== CAREERS PAGE UPGRADE ==================== */
+.careers-pillars-strip {
+  background: var(--bg-white);
+  border-bottom: 1px solid var(--border-light);
+  padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+.careers-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.career-pillar-card {
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.career-pillar-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--bg-dark);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.35rem;
+}
+
+.career-pillar-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.career-pillar-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted-dark);
+}
+
+.job-dept-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(234, 88, 12, 0.1);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.job-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.career-disciplines-block {
+  margin-top: 1.35rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.career-discipline-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.discipline-chip {
+  padding: 0.48rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-light);
+  background: var(--bg-light);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.discipline-chip:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.career-hr-note {
+  margin-top: 1.35rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+}
+
+.inline-form-card--accented {
+  padding: 0;
+  overflow: hidden;
+}
+
+.inline-form-banner {
+  background: var(--bg-dark);
+  color: var(--text-light);
+  padding: 1.5rem 1.75rem;
+  border-bottom: 3px solid var(--accent);
+}
+
+.inline-form-banner h3 {
+  color: #fff;
+  margin-bottom: 0;
+}
+
+.inline-form-inner {
+  padding: 1.75rem;
+}
+
+.contact-inline-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.55rem !important;
+}
+
+.view-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
 /* ==================== EQUIPMENT VIEW TOGGLE & GRID CARDS ==================== */
 .fleet-controls-right {
   display: flex;
@@ -780,8 +1121,7 @@ body.admin-bar .scroll-progress {
   z-index: 3;
   padding: 0.38rem 0.78rem;
   border-radius: var(--radius-pill);
-  background: rgba(14, 14, 16, 0.8);
-  backdrop-filter: blur(8px);
+  background: rgba(14, 14, 16, 0.88);
   color: #fff;
   font-family: var(--font-mono);
   font-size: 0.68rem;
@@ -840,8 +1180,7 @@ body.admin-bar .scroll-progress {
   position: fixed;
   inset: 0;
   z-index: 1400;
-  background: rgba(8, 8, 10, 0.94);
-  backdrop-filter: blur(10px);
+  background: rgba(8, 8, 10, 0.95);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -934,12 +1273,11 @@ body.admin-bar .scroll-progress {
   gap: 0.7rem;
   padding: 0.55rem 1.05rem 0.55rem 0.6rem;
   border-radius: var(--radius-pill);
-  background: rgba(16, 16, 20, 0.92);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(16, 16, 20, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #fff;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
-  transition: transform 0.25s var(--ease-out-expo), border-color 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  transition: transform 0.22s ease, border-color 0.2s ease;
 }
 
 .amt-whatsapp-fab:hover {
@@ -987,7 +1325,8 @@ body.admin-bar .scroll-progress {
   .directors-card-grid,
   .portfolio-archive-grid,
   .project-gallery-grid,
-  .equipment-visual-grid {
+  .equipment-visual-grid,
+  .careers-pillars-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1004,15 +1343,27 @@ body.admin-bar .scroll-progress {
   .portfolio-archive-grid,
   .project-gallery-grid,
   .equipment-visual-grid,
+  .careers-pillars-grid,
   .mission-vision-grid,
   .project-single-meta-bar {
     grid-template-columns: 1fr;
   }
 
+  .inline-form-inner,
+  .inline-form-banner,
+  .empty-careers-box,
+  .contact-info-card {
+    padding: 1.25rem;
+  }
+
+  .contact-map-frame {
+    height: 300px;
+  }
+
   .amt-whatsapp-fab {
-    padding: 0.5rem;
-    right: 1rem;
-    bottom: 1rem;
+    padding: 0.45rem;
+    right: 0.9rem;
+    bottom: 0.9rem;
   }
 
   .amt-wa-text {

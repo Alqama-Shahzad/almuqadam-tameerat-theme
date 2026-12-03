@@ -55,9 +55,15 @@ $hse_badges = amt_parse_csv_tags( amt_get_option( 'hse_badges' ) );
 		</div>
 
 		<div class="process-grid">
-			<?php for ( $i = 1; $i <= 4; $i++ ) : ?>
+			<?php
+			$step_icons = array( 1 => 'compass', 2 => 'truck', 3 => 'shield-check', 4 => 'check-circle' );
+			for ( $i = 1; $i <= 4; $i++ ) :
+				?>
 				<div class="process-step reveal-up">
-					<span class="step-index">0<?php echo esc_html( $i ); ?></span>
+					<div class="process-step-head">
+						<span class="step-index">0<?php echo esc_html( $i ); ?></span>
+						<span class="process-step-icon"><?php echo amt_icon( $step_icons[ $i ], 'amt-icon' ); ?></span>
+					</div>
 					<h3><?php echo esc_html( amt_get_option( "step_{$i}_title" ) ); ?></h3>
 					<p><?php echo esc_html( amt_get_option( "step_{$i}_desc" ) ); ?></p>
 				</div>

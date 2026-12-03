@@ -64,9 +64,10 @@ while ( have_posts() ) :
 					<p style="margin-top:1rem;color:var(--text-muted-dark);font-size:0.92rem;">
 						Need a similar turnkey scope executed in Islamabad, Rawalpindi, or nationwide?
 					</p>
-					<button type="button" class="btn-pill btn-pill--accent" style="margin-top:1rem;" data-open-quote>
+					<a href="<?php echo esc_url( amt_get_page_url( 'contact-us', '/contact-us/' ) ); ?>" class="btn-pill btn-pill--accent" style="margin-top:1rem;">
 						<span>Request Similar Quote</span>
-					</button>
+						<?php echo amt_icon( 'arrow-up-right', 'amt-icon amt-icon--sm' ); ?>
+					</a>
 				</aside>
 			</div>
 
