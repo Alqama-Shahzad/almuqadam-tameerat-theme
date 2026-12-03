@@ -59,6 +59,7 @@ function amt_sanitize_theme_options( $input ) {
 		'enable_equipment_view_toggle',
 		'use_local_vendor_js',
 		'enable_smooth_scroll',
+		'enable_preloader',
 		'enable_opengraph',
 	);
 	$url_keys  = array( 'linkedin_url', 'map_embed_url', 'hero_bg_image', 'about_image', 'service_1_image', 'service_2_image', 'service_3_image', 'service_4_image', 'cta_bg_image', 'company_profile_url', 'og_default_image' );
@@ -239,6 +240,21 @@ function amt_render_settings_page() {
 					?>
 
 					<h3>Performance, Animations &amp; Social Sharing</h3>
+					<?php
+					amt_settings_toggle_field( 'enable_preloader', 'Architectural 4-Pillar Preloader', 'Displays the crisp 4-column obsidian curtain + white logo reveal (~0.9s), then removes itself from DOM for zero scroll overhead.' );
+					$pl_mode = amt_get_option( 'preloader_mode', 'session' );
+					?>
+					<div class="amt-opt-row">
+						<label for="amt_opt_preloader_mode">Preloader Frequency</label>
+						<div class="amt-opt-control">
+							<select id="amt_opt_preloader_mode" name="amt_theme_options[preloader_mode]">
+								<option value="session" <?php selected( $pl_mode, 'session' ); ?>>First Visit Per Session (Recommended)</option>
+								<option value="homepage" <?php selected( $pl_mode, 'homepage' ); ?>>Every Homepage Load</option>
+								<option value="always" <?php selected( $pl_mode, 'always' ); ?>>Every Page Load</option>
+							</select>
+							<p class="description">Choose whether visitors see the preloader once per browser session, every homepage load, or on all pages.</p>
+						</div>
+					</div>
 					<?php
 					amt_settings_toggle_field( 'use_local_vendor_js', 'Locally Bundled GSAP & Lenis (Zero CDN)', 'Loads minified GSAP, ScrollTrigger, and Lenis directly from your server for maximum speed & reliability.' );
 					amt_settings_toggle_field( 'enable_smooth_scroll', 'Lenis Smooth Momentum Scrolling', 'Turn off to revert to standard browser native scrolling while keeping GSAP reveal animations.' );

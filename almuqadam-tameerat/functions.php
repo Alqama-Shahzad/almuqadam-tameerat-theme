@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AMT_THEME_VERSION', '1.2.2' );
+define( 'AMT_THEME_VERSION', '1.2.3' );
 define( 'AMT_THEME_DIR', get_template_directory() );
 define( 'AMT_THEME_URI', get_template_directory_uri() );
 
@@ -155,6 +155,8 @@ function amt_get_default_options() {
 		'enable_equipment_view_toggle' => '1',
 		'use_local_vendor_js'          => '1',
 		'enable_smooth_scroll'         => '1',
+		'enable_preloader'             => '1',
+		'preloader_mode'               => 'session',
 		'enable_opengraph'             => '1',
 		'og_default_image'             => $img . '/hero-construction.jpg',
 	);

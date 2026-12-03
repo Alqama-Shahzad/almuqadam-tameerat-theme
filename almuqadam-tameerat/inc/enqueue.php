@@ -178,6 +178,8 @@ function amt_enqueue_frontend_assets() {
 				'beforeAfter'        => amt_is_feature_enabled( 'enable_before_after' ),
 				'equipmentToggle'    => amt_is_feature_enabled( 'enable_equipment_view_toggle' ),
 				'smoothScroll'       => amt_is_feature_enabled( 'enable_smooth_scroll' ),
+				'preloader'          => amt_is_feature_enabled( 'enable_preloader' ),
+				'preloaderMode'      => amt_get_option( 'preloader_mode', 'session' ),
 			),
 			'projects'   => amt_get_projects_for_js(),
 			'equipment'  => amt_get_equipment_for_js(),

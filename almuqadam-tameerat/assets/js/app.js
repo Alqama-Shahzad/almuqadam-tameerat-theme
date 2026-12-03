@@ -232,44 +232,124 @@
     });
   }
 
-  function initAnimations() {
-    initObservers();
-
+  function runHeroEntrance() {
     if (prefersReducedMotion || typeof gsap === 'undefined') {
       return;
     }
+    const heroLines = document.querySelectorAll('.hero-title .line-inner');
+    const heroFades = document.querySelectorAll('.hero-fade');
+    if (!heroLines.length) return;
 
-    if (typeof ScrollTrigger !== 'undefined') {
+    const tl = gsap.timeline();
+    tl.from(heroLines, {
+      yPercent: 100,
+      duration: 0.72,
+      stagger: 0.08,
+      ease: 'expo.out',
+      force3D: true,
+      clearProps: 'transform'
+    }).from(
+      heroFades,
+      {
+        y: 16,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.05,
+        ease: 'power2.out',
+        force3D: true,
+        clearProps: 'transform,opacity'
+      },
+      '-=0.4'
+    );
+  }
+
+  function initPreloader(onHeroReady) {
+    const preloader = document.getElementById('amt-preloader');
+    if (!preloader) {
+      onHeroReady();
+      return;
+    }
+
+    const skip = document.documentElement.classList.contains('amt-skip-preloader') || prefersReducedMotion;
+    if (skip || typeof gsap === 'undefined') {
+      preloader.remove();
+      onHeroReady();
+      return;
+    }
+
+    const mode = preloader.dataset.plMode || 'session';
+    const center = preloader.querySelector('.amt-pl-center');
+    const barFill = preloader.querySelector('.amt-pl-bar-fill');
+    const cols = preloader.querySelectorAll('.amt-pl-col');
+
+    // Safety fallback so site can never stay blocked
+    const fallbackTimer = setTimeout(() => {
+      preloader.remove();
+    }, 2600);
+
+    const plTl = gsap.timeline({
+      onComplete: () => {
+        clearTimeout(fallbackTimer);
+        if (mode === 'session') {
+          try {
+            sessionStorage.setItem('amt_preloader_seen', '1');
+          } catch (_e) {}
+        }
+        preloader.remove();
+      }
+    });
+
+    plTl
+      .from(center, {
+        y: 12,
+        opacity: 0,
+        duration: 0.32,
+        ease: 'power2.out',
+        force3D: true
+      })
+      .to(
+        barFill,
+        {
+          scaleX: 1,
+          duration: 0.52,
+          ease: 'power2.inOut',
+          force3D: true
+        },
+        '-=0.12'
+      )
+      .to(center, {
+        y: -14,
+        opacity: 0,
+        duration: 0.24,
+        ease: 'power2.in',
+        force3D: true
+      })
+      .to(
+        cols,
+        {
+          yPercent: -100,
+          duration: 0.62,
+          stagger: 0.065,
+          ease: 'expo.inOut',
+          force3D: true
+        },
+        '-=0.06'
+      )
+      .add(() => {
+        onHeroReady();
+      }, '-=0.38');
+  }
+
+  function initAnimations() {
+    initObservers();
+
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && !prefersReducedMotion) {
       gsap.registerPlugin(ScrollTrigger);
       ScrollTrigger.config({ ignoreMobileResize: true });
     }
 
-    // Hero Entrance Timeline (runs once on load)
-    const heroLines = document.querySelectorAll('.hero-title .line-inner');
-    const heroFades = document.querySelectorAll('.hero-fade');
-    if (heroLines.length) {
-      const tl = gsap.timeline();
-      tl.from(heroLines, {
-        yPercent: 100,
-        duration: 0.72,
-        stagger: 0.08,
-        ease: 'expo.out',
-        force3D: true,
-        clearProps: 'transform'
-      }).from(
-        heroFades,
-        {
-          y: 16,
-          opacity: 0,
-          duration: 0.55,
-          stagger: 0.05,
-          ease: 'power2.out',
-          force3D: true,
-          clearProps: 'transform,opacity'
-        },
-        '-=0.4'
-      );
-    }
+    // Run Option 1 Architectural 4-Pillar Preloader -> seamlessly trigger Hero Entrance
+    initPreloader(runHeroEntrance);
 
     // Homepage Stacked Project Cards (ONLY 3 lightweight GPU triggers total)
     setupStackedProjectCards();

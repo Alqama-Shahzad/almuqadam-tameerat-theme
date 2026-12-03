@@ -9,17 +9,45 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$contact_url = amt_get_page_url( 'contact-us', '/contact-us/' );
-$logo_light  = AMT_THEME_URI . '/assets/images/brand/logo-light.webp';
+$contact_url  = amt_get_page_url( 'contact-us', '/contact-us/' );
+$logo_light   = AMT_THEME_URI . '/assets/images/brand/logo-light.webp';
+$pl_enabled   = amt_is_feature_enabled( 'enable_preloader' );
+$pl_mode      = amt_get_option( 'preloader_mode', 'session' );
+$show_pl_here = $pl_enabled && ( 'homepage' !== $pl_mode || is_front_page() );
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<?php if ( $show_pl_here && 'session' === $pl_mode ) : ?>
+	<script>try{if(sessionStorage.getItem('amt_preloader_seen')==='1'){document.documentElement.classList.add('amt-skip-preloader');}}catch(e){}</script>
+	<?php endif; ?>
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
+
+<?php if ( $show_pl_here ) : ?>
+<!-- Architectural 4-Column Pillar Preloader -->
+<div class="amt-preloader" id="amt-preloader" data-pl-mode="<?php echo esc_attr( $pl_mode ); ?>" aria-hidden="true">
+	<div class="amt-pl-cols">
+		<div class="amt-pl-col"></div>
+		<div class="amt-pl-col"></div>
+		<div class="amt-pl-col"></div>
+		<div class="amt-pl-col"></div>
+	</div>
+	<div class="amt-pl-center">
+		<img src="<?php echo esc_url( $logo_light ); ?>" alt="" class="amt-pl-logo" width="64" height="64" />
+		<div class="amt-pl-brand">
+			<strong><?php echo esc_html( amt_get_option( 'company_name' ) ); ?></strong>
+			<span><?php echo esc_html( amt_get_option( 'company_sub' ) ); ?></span>
+		</div>
+		<div class="amt-pl-bar-track">
+			<div class="amt-pl-bar-fill"></div>
+		</div>
+	</div>
+</div>
+<?php endif; ?>
 
 <!-- Top Scroll Progress Bar -->
 <div class="scroll-progress" aria-hidden="true">
