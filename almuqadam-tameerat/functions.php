@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AMT_THEME_VERSION', '1.3.0' );
+define( 'AMT_THEME_VERSION', '1.3.1' );
 define( 'AMT_THEME_DIR', get_template_directory() );
 define( 'AMT_THEME_URI', get_template_directory_uri() );
 
@@ -114,6 +114,23 @@ function amt_palette_body_class( $classes ) {
 add_filter( 'body_class', 'amt_palette_body_class' );
 
 /**
+ * Extract an 11-character YouTube Video ID from any YouTube URL or raw ID.
+ */
+function amt_extract_youtube_id( $input ) {
+	$input = trim( (string) $input );
+	if ( '' === $input ) {
+		return '';
+	}
+	if ( preg_match( '/^[A-Za-z0-9_-]{11}$/', $input ) ) {
+		return $input;
+	}
+	if ( preg_match( '/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|v\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i', $input, $m ) ) {
+		return $m[1];
+	}
+	return '';
+}
+
+/**
  * Default theme options — ensures the entire site renders with complete
  * Al-Muqadam Tameerat content out-of-the-box even before editing.
  */
@@ -150,7 +167,11 @@ function amt_get_default_options() {
 		'hero_line_1'          => 'WE BUILD.',
 		'hero_line_2'          => 'WE SERVE.',
 		'hero_subtitle'        => 'Al-Muqadam Tameerat (Pvt) Ltd delivers precision civil infrastructure, defense facilities, institutional complexes, and commercial developments engineered to endure across Pakistan.',
+		'hero_bg_type'         => 'image',
 		'hero_bg_image'        => $img . '/hero-construction.jpg',
+		'hero_bg_video'        => '',
+		'hero_bg_youtube'      => '',
+		'hero_overlay_opacity' => '55',
 		'hero_primary_cta'     => 'Explore 13+ Projects',
 		'hero_secondary_cta'   => 'Schedule Consultation',
 		'hero_kpi_1_val'       => '13',

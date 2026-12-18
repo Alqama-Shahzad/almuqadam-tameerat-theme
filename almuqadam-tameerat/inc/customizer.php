@@ -151,7 +151,30 @@ function amt_customize_register( $wp_customize ) {
 		}
 	}
 
-	// Hero Background Image Picker in Customizer
+	// Hero Background Type, Image, Video, YouTube & Overlay Opacity in Customizer
+	$wp_customize->add_setting(
+		'amt_theme_options[hero_bg_type]',
+		array(
+			'type'              => 'option',
+			'default'           => $defaults['hero_bg_type'],
+			'sanitize_callback' => 'sanitize_key',
+		)
+	);
+	$wp_customize->add_control(
+		'amt_hero_bg_type',
+		array(
+			'label'    => __( 'Hero Background Type', 'almuqadam-tameerat' ),
+			'section'  => 'amt_sec_hero',
+			'settings' => 'amt_theme_options[hero_bg_type]',
+			'type'     => 'select',
+			'choices'  => array(
+				'image'   => __( 'Static Background Image', 'almuqadam-tameerat' ),
+				'video'   => __( 'Media Library Video (MP4 / WebM)', 'almuqadam-tameerat' ),
+				'youtube' => __( 'YouTube Video Link', 'almuqadam-tameerat' ),
+			),
+		)
+	);
+
 	$wp_customize->add_setting(
 		'amt_theme_options[hero_bg_image]',
 		array(
@@ -165,10 +188,76 @@ function amt_customize_register( $wp_customize ) {
 			$wp_customize,
 			'amt_hero_bg_image',
 			array(
-				'label'    => __( 'Hero Background Photograph', 'almuqadam-tameerat' ),
-				'section'  => 'amt_sec_hero',
-				'settings' => 'amt_theme_options[hero_bg_image]',
+				'label'       => __( 'Hero Background Image / Video Poster', 'almuqadam-tameerat' ),
+				'section'     => 'amt_sec_hero',
+				'settings'    => 'amt_theme_options[hero_bg_image]',
 			)
+		)
+	);
+
+	$wp_customize->add_setting(
+		'amt_theme_options[hero_bg_video]',
+		array(
+			'type'              => 'option',
+			'default'           => $defaults['hero_bg_video'],
+			'sanitize_callback' => 'esc_url_raw',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Upload_Control(
+			$wp_customize,
+			'amt_hero_bg_video',
+			array(
+				'label'     => __( 'Hero Video (Media Library MP4 / WebM)', 'almuqadam-tameerat' ),
+				'section'   => 'amt_sec_hero',
+				'settings'  => 'amt_theme_options[hero_bg_video]',
+				'mime_type' => 'video',
+			)
+		)
+	);
+
+	$wp_customize->add_setting(
+		'amt_theme_options[hero_bg_youtube]',
+		array(
+			'type'              => 'option',
+			'default'           => $defaults['hero_bg_youtube'],
+			'sanitize_callback' => 'sanitize_text_field',
+		)
+	);
+	$wp_customize->add_control(
+		'amt_hero_bg_youtube',
+		array(
+			'label'       => __( 'Hero YouTube URL or Video ID', 'almuqadam-tameerat' ),
+			'description' => __( 'Used when Background Type is set to YouTube Video Link.', 'almuqadam-tameerat' ),
+			'section'     => 'amt_sec_hero',
+			'settings'    => 'amt_theme_options[hero_bg_youtube]',
+			'type'        => 'text',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'amt_theme_options[hero_overlay_opacity]',
+		array(
+			'type'              => 'option',
+			'default'           => $defaults['hero_overlay_opacity'],
+			'sanitize_callback' => function ( $val ) {
+				return (string) max( 0, min( 95, (int) $val ) );
+			},
+		)
+	);
+	$wp_customize->add_control(
+		'amt_hero_overlay_opacity',
+		array(
+			'label'       => __( 'Hero Overlay Opacity (0% – 95%)', 'almuqadam-tameerat' ),
+			'description' => __( 'Slide left for brighter background, right for darker text contrast.', 'almuqadam-tameerat' ),
+			'section'     => 'amt_sec_hero',
+			'settings'    => 'amt_theme_options[hero_overlay_opacity]',
+			'type'        => 'range',
+			'input_attrs' => array(
+				'min'  => 0,
+				'max'  => 95,
+				'step' => 5,
+			),
 		)
 	);
 }

@@ -19,6 +19,7 @@
   --hero-scrim-top: rgba(15, 18, 24, 0.48);
   --hero-scrim-mid: rgba(15, 18, 24, 0.24);
   --hero-scrim-bot: rgba(15, 18, 24, 0.78);
+  --hero-overlay-opacity: 0.55;
   --cta-scrim-start: rgba(18, 22, 29, 0.92);
   --cta-scrim-end: rgba(18, 22, 29, 0.72);
 
@@ -562,14 +563,14 @@ html.amt-skip-preloader .amt-preloader {
 /* ==================== 01. HERO SECTION ==================== */
 .hero {
   position: relative;
-  min-height: 100svh;
+  min-height: min(92svh, 860px);
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   background: var(--bg-dark);
   color: var(--text-light);
   overflow: hidden;
-  padding-top: 7.5rem;
-  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+  padding-top: clamp(8rem, 11vw, 10rem);
+  padding-bottom: clamp(4rem, 7vw, 6rem);
 }
 
 .hero-media {
@@ -579,24 +580,51 @@ html.amt-skip-preloader .amt-preloader {
   overflow: hidden;
 }
 
-.hero-bg-img {
+.hero-bg-img,
+.hero-bg-video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
 }
 
+.hero-yt-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-bg-yt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 56.25vw;
+  min-width: 177.78vh;
+  min-height: 100vh;
+  transform: translate(-50%, -50%) scale(1.06);
+  border: 0;
+  pointer-events: none;
+}
+
 .hero-overlay {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background:
-    linear-gradient(180deg, var(--hero-scrim-top) 0%, var(--hero-scrim-mid) 45%, var(--hero-scrim-bot) 100%),
-    linear-gradient(90deg, var(--hero-scrim-top) 0%, rgba(15, 20, 28, 0.14) 65%);
+    linear-gradient(180deg, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.14) 45%, rgba(0, 0, 0, 0.52) 100%),
+    var(--bg-dark);
+  opacity: var(--hero-overlay-opacity, 0.55);
+  pointer-events: none;
 }
 
 .hero-grid-lines {
   position: absolute;
   inset: 0;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   pointer-events: none;
@@ -694,78 +722,6 @@ html.amt-skip-preloader .amt-preloader {
   flex-wrap: wrap;
   gap: 0.85rem;
   margin-top: 1.75rem;
-}
-
-/* Clean Hero Bottom Bar (No KPI Bento Cards — Unobstructed Architecture Photo) */
-.hero-bottom-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: clamp(1.5rem, 4vw, 3rem);
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.hero-region-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(244, 245, 247, 0.85);
-}
-
-.hero-region-note .amt-icon {
-  color: var(--accent);
-}
-
-.hero-scroll-indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0.5rem 1.05rem 0.5rem 0.55rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(15, 20, 28, 0.45);
-  color: #fff;
-  transition: border-color 0.25s ease, background 0.25s ease;
-}
-
-.hero-scroll-indicator:hover {
-  border-color: var(--accent);
-  background: var(--accent);
-}
-
-.scroll-circle {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: bobDown 1.8s infinite ease-in-out;
-}
-
-.scroll-circle svg {
-  width: 15px;
-  height: 15px;
-}
-
-.scroll-label {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.92);
-}
-
-@keyframes bobDown {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(4px); }
 }
 
 /* ==================== 02. EDITORIAL INSTITUTIONAL CLIENTS GRID ==================== */
@@ -2224,8 +2180,8 @@ html.amt-skip-preloader .amt-preloader {
 
   .hero {
     min-height: auto;
-    padding-top: 6.75rem;
-    padding-bottom: 2.5rem;
+    padding-top: 7.25rem;
+    padding-bottom: 3.5rem;
   }
 
   .hero-title {
@@ -2249,18 +2205,6 @@ html.amt-skip-preloader .amt-preloader {
 
   .hero-cta-row .btn-pill {
     width: 100%;
-  }
-
-  .hero-bottom-bar {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.85rem;
-    margin-top: 1.25rem;
-  }
-
-  .hero-scroll-indicator {
-    width: 100%;
-    justify-content: center;
   }
 
   .clients-editorial-grid {

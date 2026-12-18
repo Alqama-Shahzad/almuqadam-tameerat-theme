@@ -1,6 +1,6 @@
 <?php
 /**
- * Homepage Section 01: Hero
+ * Homepage Section 01: Hero (Image / Media Library Video / YouTube + Dynamic Overlay Opacity)
  *
  * @package AlMuqadamTameerat
  */
@@ -8,14 +8,51 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+$hero_bg_type  = amt_get_option( 'hero_bg_type', 'image' );
+$hero_bg_image = amt_get_option( 'hero_bg_image' );
+$hero_bg_video = amt_get_option( 'hero_bg_video', '' );
+$hero_yt_id    = amt_extract_youtube_id( amt_get_option( 'hero_bg_youtube', '' ) );
 ?>
 <section class="hero" id="hero">
 	<div class="hero-media">
-		<img
-			src="<?php echo esc_url( amt_get_option( 'hero_bg_image' ) ); ?>"
-			alt="<?php echo esc_attr( amt_get_option( 'company_full' ) ); ?> construction project"
-			class="hero-bg-img"
-		/>
+		<?php if ( 'video' === $hero_bg_type && $hero_bg_video ) : ?>
+			<video
+				class="hero-bg-video"
+				autoplay
+				muted
+				loop
+				playsinline
+				preload="metadata"
+				poster="<?php echo esc_url( $hero_bg_image ); ?>"
+				aria-hidden="true"
+			>
+				<source src="<?php echo esc_url( $hero_bg_video ); ?>" />
+			</video>
+		<?php elseif ( 'youtube' === $hero_bg_type && $hero_yt_id ) : ?>
+			<img
+				src="<?php echo esc_url( $hero_bg_image ); ?>"
+				alt="<?php echo esc_attr( amt_get_option( 'company_full' ) ); ?> construction project"
+				class="hero-bg-img"
+			/>
+			<div class="hero-yt-wrap" aria-hidden="true">
+				<iframe
+					class="hero-bg-yt"
+					src="<?php echo esc_url( 'https://www.youtube-nocookie.com/embed/' . $hero_yt_id . '?autoplay=1&mute=1&loop=1&playlist=' . $hero_yt_id . '&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&disablekb=1&fs=0&iv_load_policy=3' ); ?>"
+					title="<?php esc_attr_e( 'Hero Background Video', 'almuqadam-tameerat' ); ?>"
+					frameborder="0"
+					allow="autoplay; encrypted-media; picture-in-picture"
+					referrerpolicy="strict-origin-when-cross-origin"
+					tabindex="-1"
+				></iframe>
+			</div>
+		<?php else : ?>
+			<img
+				src="<?php echo esc_url( $hero_bg_image ); ?>"
+				alt="<?php echo esc_attr( amt_get_option( 'company_full' ) ); ?> construction project"
+				class="hero-bg-img"
+			/>
+		<?php endif; ?>
 		<div class="hero-overlay"></div>
 		<div class="hero-grid-lines" aria-hidden="true">
 			<span></span><span></span><span></span><span></span>
@@ -49,21 +86,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<span><?php echo esc_html( amt_get_option( 'hero_secondary_cta' ) ); ?></span>
 				</a>
 			</div>
-		</div>
-
-		<div class="hero-bottom-bar hero-fade">
-			<div class="hero-region-note">
-				<?php echo amt_icon( 'map-pin', 'amt-icon amt-icon--xs' ); ?>
-				<span><?php echo esc_html( amt_get_option( 'service_regions' ) ); ?></span>
-			</div>
-			<a href="#about" class="hero-scroll-indicator" aria-label="<?php esc_attr_e( 'Scroll down to explore', 'almuqadam-tameerat' ); ?>">
-				<span class="scroll-circle">
-					<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-						<path d="M12 5V19M12 19L6 13M12 19L18 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-					</svg>
-				</span>
-				<span class="scroll-label">SCROLL TO EXPLORE</span>
-			</a>
 		</div>
 	</div>
 </section>

@@ -63,9 +63,10 @@ function amt_sanitize_theme_options( $input ) {
 		'enable_opengraph',
 		'use_custom_accent',
 	);
-	$valid_presets = array_keys( amt_get_color_presets() );
-	$url_keys      = array( 'linkedin_url', 'map_embed_url', 'hero_bg_image', 'about_image', 'service_1_image', 'service_2_image', 'service_3_image', 'service_4_image', 'cta_bg_image', 'company_profile_url', 'og_default_image' );
-	$html_keys     = array( 'services_heading', 'cta_title', 'hero_subtitle', 'about_lead', 'about_body', 'hse_body', 'cta_copy', 'footer_tagline', 'office_address', 'services_intro', 'process_intro', 'sector_1_desc', 'sector_2_desc', 'sector_3_desc', 'sector_4_desc', 'service_1_desc', 'service_2_desc', 'service_3_desc', 'service_4_desc', 'step_1_desc', 'step_2_desc', 'step_3_desc', 'step_4_desc', 'whatsapp_message' );
+	$valid_presets  = array_keys( amt_get_color_presets() );
+	$valid_bg_types = array( 'image', 'video', 'youtube' );
+	$url_keys       = array( 'linkedin_url', 'map_embed_url', 'hero_bg_image', 'hero_bg_video', 'about_image', 'service_1_image', 'service_2_image', 'service_3_image', 'service_4_image', 'cta_bg_image', 'company_profile_url', 'og_default_image' );
+	$html_keys      = array( 'services_heading', 'cta_title', 'hero_subtitle', 'about_lead', 'about_body', 'hse_body', 'cta_copy', 'footer_tagline', 'office_address', 'services_intro', 'process_intro', 'sector_1_desc', 'sector_2_desc', 'sector_3_desc', 'sector_4_desc', 'service_1_desc', 'service_2_desc', 'service_3_desc', 'service_4_desc', 'step_1_desc', 'step_2_desc', 'step_3_desc', 'step_4_desc', 'whatsapp_message' );
 
 	foreach ( $input as $key => $value ) {
 		$clean_key = sanitize_key( $key );
@@ -74,6 +75,11 @@ function amt_sanitize_theme_options( $input ) {
 		} elseif ( 'color_preset' === $clean_key ) {
 			$clean_preset           = sanitize_key( $value );
 			$existing[ $clean_key ] = in_array( $clean_preset, $valid_presets, true ) ? $clean_preset : 'amber';
+		} elseif ( 'hero_bg_type' === $clean_key ) {
+			$clean_bg               = sanitize_key( $value );
+			$existing[ $clean_key ] = in_array( $clean_bg, $valid_bg_types, true ) ? $clean_bg : 'image';
+		} elseif ( 'hero_overlay_opacity' === $clean_key ) {
+			$existing[ $clean_key ] = (string) max( 0, min( 95, (int) $value ) );
 		} elseif ( 'accent_color' === $clean_key ) {
 			$existing[ $clean_key ] = sanitize_hex_color( $value ) ?: '#ea580c';
 		} elseif ( in_array( $clean_key, $url_keys, true ) ) {
@@ -140,6 +146,18 @@ function amt_settings_field( $key, $label, $type = 'text', $desc = '' ) {
 				<div class="amt-image-picker">
 					<input type="url" id="<?php echo $id; ?>" name="<?php echo $name; ?>" value="<?php echo esc_url( $val ); ?>" class="amt-image-url" placeholder="https://yoursite.com/wp-content/uploads/company-profile.pdf" />
 					<button type="button" class="button amt-upload-file-btn">Upload / Select PDF</button>
+				</div>
+			<?php elseif ( 'video' === $type ) : ?>
+				<div class="amt-image-picker">
+					<input type="url" id="<?php echo $id; ?>" name="<?php echo $name; ?>" value="<?php echo esc_url( $val ); ?>" class="amt-image-url" placeholder="https://yoursite.com/wp-content/uploads/hero-reel.mp4" />
+					<button type="button" class="button amt-upload-video-btn">Select / Upload Video</button>
+					<button type="button" class="button amt-clear-media-btn">Clear</button>
+				</div>
+			<?php elseif ( 'range' === $type ) : ?>
+				<?php $num_val = max( 0, min( 95, (int) $val ) ); ?>
+				<div class="amt-range-wrap">
+					<input type="range" id="<?php echo $id; ?>" name="<?php echo $name; ?>" min="0" max="95" step="5" value="<?php echo esc_attr( $num_val ); ?>" class="amt-range-input" />
+					<span class="amt-range-val"><?php echo esc_html( $num_val ); ?>%</span>
 				</div>
 			<?php else : ?>
 				<input type="<?php echo esc_attr( $type ); ?>" id="<?php echo $id; ?>" name="<?php echo $name; ?>" value="<?php echo esc_attr( $val ); ?>" />
@@ -315,10 +333,31 @@ function amt_render_settings_page() {
 					amt_settings_field( 'hero_line_1', 'Hero Headline — Line 1' );
 					amt_settings_field( 'hero_line_2', 'Hero Headline — Line 2 (Accent)' );
 					amt_settings_field( 'hero_subtitle', 'Hero Subtitle', 'textarea' );
-					amt_settings_field( 'hero_bg_image', 'Hero Background Image', 'image' );
 					amt_settings_field( 'hero_primary_cta', 'Primary Button Label' );
 					amt_settings_field( 'hero_secondary_cta', 'Secondary Button Label (Links to Contact Page)' );
 					?>
+
+					<h3>Hero Background Media &amp; Overlay Opacity</h3>
+					<?php $hero_bg_type = amt_get_option( 'hero_bg_type', 'image' ); ?>
+					<div class="amt-opt-row">
+						<label for="amt_opt_hero_bg_type">Background Type</label>
+						<div class="amt-opt-control">
+							<select id="amt_opt_hero_bg_type" name="amt_theme_options[hero_bg_type]">
+								<option value="image" <?php selected( $hero_bg_type, 'image' ); ?>>Static Background Image</option>
+								<option value="video" <?php selected( $hero_bg_type, 'video' ); ?>>Media Library Video (MP4 / WebM)</option>
+								<option value="youtube" <?php selected( $hero_bg_type, 'youtube' ); ?>>YouTube Video Link</option>
+							</select>
+							<p class="description">Choose an image, self-hosted MP4/WebM video from your Media Library, or a muted auto-looping YouTube background video.</p>
+						</div>
+					</div>
+					<?php amt_settings_field( 'hero_bg_image', 'Background Image / Video Poster', 'image', 'Used as the background in Image mode, and as instant poster fallback while Video or YouTube loads.' ); ?>
+					<div class="amt-hero-bg-field" data-bg-mode="video">
+						<?php amt_settings_field( 'hero_bg_video', 'Hero Video (Media Library MP4 / WebM)', 'video', 'Recommended: short 10–25s compressed MP4 (under 10MB) for instant playback.' ); ?>
+					</div>
+					<div class="amt-hero-bg-field" data-bg-mode="youtube">
+						<?php amt_settings_field( 'hero_bg_youtube', 'YouTube Video URL or ID', 'text', 'Paste any YouTube link (e.g. https://www.youtube.com/watch?v=... or https://youtu.be/...) or 11-character video ID. Plays muted & looped automatically.' ); ?>
+					</div>
+					<?php amt_settings_field( 'hero_overlay_opacity', 'Hero Dark Overlay Opacity', 'range', '0% = completely bright & unobstructed photo/video. 55% = balanced readability (default). 85–95% = deep moody contrast.' ); ?>
 
 				<?php elseif ( 'about' === $active ) : ?>
 					<h2>Company Profile &amp; Manifesto</h2>

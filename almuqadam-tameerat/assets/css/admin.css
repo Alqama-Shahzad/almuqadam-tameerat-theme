@@ -302,6 +302,33 @@
   line-height: 1.45;
 }
 
+/* Range Slider Control (Hero Overlay Opacity) */
+.amt-range-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 420px;
+}
+
+.amt-range-input {
+  flex: 1;
+  accent-color: #ea580c;
+  cursor: pointer;
+}
+
+.amt-range-val {
+  display: inline-block;
+  min-width: 48px;
+  text-align: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #111114;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 782px) {
   .amt-opt-row,
   .amt-meta-grid,

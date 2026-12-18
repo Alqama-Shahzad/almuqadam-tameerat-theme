@@ -110,9 +110,12 @@ function amt_enqueue_frontend_assets() {
 		file_exists( $pages_css ) ? filemtime( $pages_css ) : AMT_THEME_VERSION
 	);
 
-	// Dynamic Theme Color Preset CSS Variables (Amber / Navy / Forest)
-	$pal        = amt_get_active_palette();
-	$custom_css = sprintf(
+	// Dynamic Theme Color Preset CSS Variables (Amber / Navy / Forest) + Hero Overlay Opacity
+	$pal          = amt_get_active_palette();
+	$hero_op_raw  = amt_get_option( 'hero_overlay_opacity', '55' );
+	$hero_op_pct  = max( 0, min( 95, (int) $hero_op_raw ) );
+	$hero_op_num  = number_format( $hero_op_pct / 100, 2, '.', '' );
+	$custom_css   = sprintf(
 		':root {
 			--bg-light: %1$s;
 			--bg-surface: %2$s;
@@ -130,6 +133,7 @@ function amt_enqueue_frontend_assets() {
 			--hero-scrim-bot: %14$s;
 			--cta-scrim-start: %15$s;
 			--cta-scrim-end: %16$s;
+			--hero-overlay-opacity: %17$s;
 		}',
 		esc_attr( $pal['bg_light'] ),
 		esc_attr( $pal['bg_surface'] ),
@@ -146,7 +150,8 @@ function amt_enqueue_frontend_assets() {
 		esc_attr( $pal['hero_scrim_mid'] ),
 		esc_attr( $pal['hero_scrim_bot'] ),
 		esc_attr( $pal['cta_scrim_start'] ),
-		esc_attr( $pal['cta_scrim_end'] )
+		esc_attr( $pal['cta_scrim_end'] ),
+		esc_attr( $hero_op_num )
 	);
 	wp_add_inline_style( 'amt-main-style', $custom_css );
 

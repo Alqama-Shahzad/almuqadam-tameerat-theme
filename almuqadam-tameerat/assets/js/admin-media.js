@@ -21,6 +21,51 @@ jQuery(function ($) {
     $(this).closest('.amt-preset-card').addClass('is-selected');
   });
 
+  // Live opacity slider percentage badge (AMT Settings -> Hero Section)
+  $(document).on('input change', '.amt-range-input', function () {
+    $(this).closest('.amt-range-wrap').find('.amt-range-val').text(this.value + '%');
+  });
+
+  // Toggle Hero Video / YouTube fields based on Background Type
+  function syncHeroBgFields() {
+    const $select = $('#amt_opt_hero_bg_type');
+    if (!$select.length) return;
+    const mode = $select.val();
+    $('.amt-hero-bg-field').each(function () {
+      const target = $(this).data('bg-mode');
+      $(this).toggle(target === mode);
+    });
+  }
+  syncHeroBgFields();
+  $(document).on('change', '#amt_opt_hero_bg_type', syncHeroBgFields);
+
+  // Clear Media Field button
+  $(document).on('click', '.amt-clear-media-btn', function (e) {
+    e.preventDefault();
+    $(this).closest('.amt-image-picker').find('.amt-image-url').val('');
+  });
+
+  // Video Uploader (Hero Background MP4 / WebM)
+  $(document).on('click', '.amt-upload-video-btn', function (e) {
+    e.preventDefault();
+    const $wrap = $(this).closest('.amt-image-picker');
+    const $input = $wrap.find('.amt-image-url');
+
+    const frame = wp.media({
+      title: 'Select or Upload Hero Background Video (MP4 / WebM)',
+      button: { text: 'Use Selected Video' },
+      library: { type: 'video' },
+      multiple: false
+    });
+
+    frame.on('select', function () {
+      const attachment = frame.state().get('selection').first().toJSON();
+      $input.val(attachment.url);
+    });
+
+    frame.open();
+  });
+
   // PDF / Document Uploader (Company Profile PDF)
   $(document).on('click', '.amt-upload-file-btn', function (e) {
     e.preventDefault();
