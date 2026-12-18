@@ -26,17 +26,18 @@ Go to **AMT Settings → Features & Modules** to toggle any module independently
 - **WhatsApp & LinkedIn Rich Previews (OpenGraph)** — Automatic `og:title`, `og:description`, and `og:image` share cards.
 
 ## 4. Customize Everything Without Code
-- **AMT Settings** (Sidebar): Edit Hero text/images/KPIs, About Manifesto & Sector Tabs, 4 Core Services & preview images, 4-Step Execution Process, HSE Policy, Split CTA Banner, Accent Color, Office Address, Phone, Emails, LinkedIn, and Google Maps Embed URL.
-- **Appearance → Customize → Al-Muqadam Theme Options**: Live visual preview for Logo, Accent Color, Hero headline/photo, and Contact details.
+- **AMT Settings → Branding & Colors** (1-Click Theme Color Presets): Switch instantly between 3 balanced-light corporate palettes — **Industrial Amber & Warm Stone**, **Sovereign Navy & Architectural Brass**, and **Margalla Forest & Terracotta** — or enable a custom accent hex override.
+- **AMT Settings** (Sidebar): Edit Hero text/images, About Manifesto & Sector Tabs, 4 Core Services & preview images, 4-Step Execution Process, HSE Policy, Split CTA Banner, Office Address, Phone, Emails, LinkedIn, and Google Maps Embed URL.
+- **Appearance → Customize → Al-Muqadam Theme Options**: Live visual preview for Logo, Theme Color Preset, Accent Override, Hero headline/photo, and Contact details.
 - **Sidebar Post Types**:
   - **Projects** — Add/edit projects, set Location, Client, Spec Tags, Homepage Featured toggle, and Multi-Image Gallery.
   - **Equipment & Fleet** — Manage machinery units, manufacturers, and categories.
   - **Trusted Clients** — Manage client logos & sector subtitles in the homepage marquee.
   - **Board of Directors** — Manage leadership headshots, titles, badges, and bios.
   - **Careers / Jobs** — Post vacancies with auto-expiry deadlines.
-  - **Inquiries & Leads** — Every submission from the Quote Modal, Contact Page, and Careers form is saved here automatically.
+  - **Inquiries & Leads** — Every submission from the Contact Page and Careers form is saved here automatically.
 
-## 4. Recommended Live Hosting Checklist (for `almuqadam.com`)
+## 5. Recommended Live Hosting Checklist (for `almuqadam.com`)
 1. **Disable Debug Output (`wp-config.php`):**
    ```php
    define( 'WP_DEBUG', false );

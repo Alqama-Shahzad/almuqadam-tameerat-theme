@@ -61,14 +61,19 @@ function amt_sanitize_theme_options( $input ) {
 		'enable_smooth_scroll',
 		'enable_preloader',
 		'enable_opengraph',
+		'use_custom_accent',
 	);
-	$url_keys  = array( 'linkedin_url', 'map_embed_url', 'hero_bg_image', 'about_image', 'service_1_image', 'service_2_image', 'service_3_image', 'service_4_image', 'cta_bg_image', 'company_profile_url', 'og_default_image' );
-	$html_keys = array( 'services_heading', 'cta_title', 'hero_subtitle', 'about_lead', 'about_body', 'hse_body', 'cta_copy', 'footer_tagline', 'office_address', 'services_intro', 'process_intro', 'sector_1_desc', 'sector_2_desc', 'sector_3_desc', 'sector_4_desc', 'service_1_desc', 'service_2_desc', 'service_3_desc', 'service_4_desc', 'step_1_desc', 'step_2_desc', 'step_3_desc', 'step_4_desc', 'whatsapp_message' );
+	$valid_presets = array_keys( amt_get_color_presets() );
+	$url_keys      = array( 'linkedin_url', 'map_embed_url', 'hero_bg_image', 'about_image', 'service_1_image', 'service_2_image', 'service_3_image', 'service_4_image', 'cta_bg_image', 'company_profile_url', 'og_default_image' );
+	$html_keys     = array( 'services_heading', 'cta_title', 'hero_subtitle', 'about_lead', 'about_body', 'hse_body', 'cta_copy', 'footer_tagline', 'office_address', 'services_intro', 'process_intro', 'sector_1_desc', 'sector_2_desc', 'sector_3_desc', 'sector_4_desc', 'service_1_desc', 'service_2_desc', 'service_3_desc', 'service_4_desc', 'step_1_desc', 'step_2_desc', 'step_3_desc', 'step_4_desc', 'whatsapp_message' );
 
 	foreach ( $input as $key => $value ) {
 		$clean_key = sanitize_key( $key );
 		if ( in_array( $clean_key, $toggle_keys, true ) ) {
 			$existing[ $clean_key ] = ( '1' === (string) $value ) ? '1' : '0';
+		} elseif ( 'color_preset' === $clean_key ) {
+			$clean_preset           = sanitize_key( $value );
+			$existing[ $clean_key ] = in_array( $clean_preset, $valid_presets, true ) ? $clean_preset : 'amber';
 		} elseif ( 'accent_color' === $clean_key ) {
 			$existing[ $clean_key ] = sanitize_hex_color( $value ) ?: '#ea580c';
 		} elseif ( in_array( $clean_key, $url_keys, true ) ) {
@@ -263,13 +268,39 @@ function amt_render_settings_page() {
 					?>
 
 				<?php elseif ( 'branding' === $active ) : ?>
-					<h2>Brand Identity &amp; Theme Accent</h2>
+					<h2>Theme Color Preset (1-Click Palette Switcher)</h2>
+					<p class="description" style="margin-bottom:14px;">Choose any of the 3 curated balanced-light corporate palettes below. Every surface, heading, button, and anchor automatically adapts.</p>
 					<?php
-					amt_settings_field( 'company_name', 'Header Brand Title', 'text', 'Shown next to emblem if no custom logo image is uploaded in Customize → Site Identity.' );
+					$presets       = amt_get_color_presets();
+					$active_preset = amt_get_option( 'color_preset', 'amber' );
+					?>
+					<div class="amt-preset-grid">
+						<?php foreach ( $presets as $slug => $preset ) : ?>
+							<label class="amt-preset-card <?php echo $active_preset === $slug ? 'is-selected' : ''; ?>">
+								<input type="radio" name="amt_theme_options[color_preset]" value="<?php echo esc_attr( $slug ); ?>" <?php checked( $active_preset, $slug ); ?> />
+								<div class="amt-preset-swatches">
+									<?php foreach ( $preset['swatches'] as $hex ) : ?>
+										<span class="amt-swatch-dot" style="background:<?php echo esc_attr( $hex ); ?>;" title="<?php echo esc_attr( $hex ); ?>"></span>
+									<?php endforeach; ?>
+								</div>
+								<strong><?php echo esc_html( $preset['label'] ); ?></strong>
+								<p><?php echo esc_html( $preset['desc'] ); ?></p>
+							</label>
+						<?php endforeach; ?>
+					</div>
+
+					<h3>Optional Custom Accent Override</h3>
+					<?php
+					amt_settings_toggle_field( 'use_custom_accent', 'Override Preset Accent Color', 'Turn ON only if you want a custom hex accent color instead of the selected preset accent.' );
+					amt_settings_field( 'accent_color', 'Custom Accent Hex Color', 'color', 'Used when Override Preset Accent Color is enabled.' );
+					?>
+
+					<h3>Brand Identity &amp; Footer Copy</h3>
+					<?php
+					amt_settings_field( 'company_name', 'Header Brand Title', 'text', 'Shown next to logo if no custom logo image is uploaded in Customize → Site Identity.' );
 					amt_settings_field( 'company_sub', 'Header Brand Subtitle' );
 					amt_settings_field( 'company_full', 'Full Registered Legal Name' );
 					amt_settings_field( 'tagline', 'Company Tagline' );
-					amt_settings_field( 'accent_color', 'Primary Accent Color', 'color', 'Default Construction Orange: #ea580c' );
 					amt_settings_field( 'header_cta_text', 'Header CTA Button Label' );
 					amt_settings_field( 'footer_tagline', 'Footer Company Summary', 'textarea' );
 					amt_settings_field( 'footer_watermark', 'Footer Edge-to-Edge Watermark Text' );
@@ -286,18 +317,7 @@ function amt_render_settings_page() {
 					amt_settings_field( 'hero_subtitle', 'Hero Subtitle', 'textarea' );
 					amt_settings_field( 'hero_bg_image', 'Hero Background Image', 'image' );
 					amt_settings_field( 'hero_primary_cta', 'Primary Button Label' );
-					amt_settings_field( 'hero_secondary_cta', 'Secondary Button Label (Opens Quote Modal)' );
-					?>
-					<h3>Hero Bottom KPI Bento Cards</h3>
-					<?php
-					amt_settings_field( 'hero_kpi_1_val', 'KPI 1 Number (e.g. 13)' );
-					amt_settings_field( 'hero_kpi_1_suffix', 'KPI 1 Suffix (e.g. +)' );
-					amt_settings_field( 'hero_kpi_1_label', 'KPI 1 Description' );
-					amt_settings_field( 'hero_kpi_2_val', 'KPI 2 Number (e.g. 16)' );
-					amt_settings_field( 'hero_kpi_2_suffix', 'KPI 2 Suffix' );
-					amt_settings_field( 'hero_kpi_2_label', 'KPI 2 Description' );
-					amt_settings_field( 'hero_kpi_3_val', 'KPI 3 Text Value (e.g. E-9 & RWP)' );
-					amt_settings_field( 'hero_kpi_3_label', 'KPI 3 Description' );
+					amt_settings_field( 'hero_secondary_cta', 'Secondary Button Label (Links to Contact Page)' );
 					?>
 
 				<?php elseif ( 'about' === $active ) : ?>

@@ -26,8 +26,52 @@ function amt_customize_register( $wp_customize ) {
 	$wp_customize->add_section(
 		'amt_sec_branding',
 		array(
-			'title' => __( 'Branding & Accent Color', 'almuqadam-tameerat' ),
+			'title' => __( 'Theme Color Preset & Branding', 'almuqadam-tameerat' ),
 			'panel' => 'amt_customizer_panel',
+		)
+	);
+
+	$preset_choices = array();
+	foreach ( amt_get_color_presets() as $slug => $preset ) {
+		$preset_choices[ $slug ] = $preset['label'];
+	}
+
+	$wp_customize->add_setting(
+		'amt_theme_options[color_preset]',
+		array(
+			'type'              => 'option',
+			'default'           => $defaults['color_preset'],
+			'sanitize_callback' => 'sanitize_key',
+		)
+	);
+	$wp_customize->add_control(
+		'amt_color_preset',
+		array(
+			'label'    => __( 'Theme Color Preset', 'almuqadam-tameerat' ),
+			'section'  => 'amt_sec_branding',
+			'settings' => 'amt_theme_options[color_preset]',
+			'type'     => 'select',
+			'choices'  => $preset_choices,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'amt_theme_options[use_custom_accent]',
+		array(
+			'type'              => 'option',
+			'default'           => $defaults['use_custom_accent'],
+			'sanitize_callback' => function ( $val ) {
+				return $val ? '1' : '0';
+			},
+		)
+	);
+	$wp_customize->add_control(
+		'amt_use_custom_accent',
+		array(
+			'label'    => __( 'Override Preset Accent with Custom Color', 'almuqadam-tameerat' ),
+			'section'  => 'amt_sec_branding',
+			'settings' => 'amt_theme_options[use_custom_accent]',
+			'type'     => 'checkbox',
 		)
 	);
 
@@ -44,7 +88,7 @@ function amt_customize_register( $wp_customize ) {
 			$wp_customize,
 			'amt_accent_color',
 			array(
-				'label'    => __( 'Primary Accent Color', 'almuqadam-tameerat' ),
+				'label'    => __( 'Custom Accent Color (optional)', 'almuqadam-tameerat' ),
 				'section'  => 'amt_sec_branding',
 				'settings' => 'amt_theme_options[accent_color]',
 			)

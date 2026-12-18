@@ -28,7 +28,7 @@ $service_icons = array(
 		<div class="services-header">
 			<div>
 				<span class="mono-label accent-text">02 — CORE SERVICES</span>
-				<h2 class="section-heading section-heading--light reveal-up">
+				<h2 class="section-heading reveal-up">
 					<?php echo nl2br( esc_html( amt_get_option( 'services_heading' ) ) ); ?>
 				</h2>
 			</div>

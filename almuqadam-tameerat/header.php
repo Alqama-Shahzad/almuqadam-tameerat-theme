@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $contact_url  = amt_get_page_url( 'contact-us', '/contact-us/' );
-$logo_light   = AMT_THEME_URI . '/assets/images/brand/logo-light.webp';
+$logo_dark    = AMT_THEME_URI . '/assets/images/brand/logo-dark.webp';
 $pl_enabled   = amt_is_feature_enabled( 'enable_preloader' );
 $pl_mode      = amt_get_option( 'preloader_mode', 'session' );
 $show_pl_here = $pl_enabled && ( 'homepage' !== $pl_mode || is_front_page() );
@@ -37,7 +37,7 @@ $show_pl_here = $pl_enabled && ( 'homepage' !== $pl_mode || is_front_page() );
 		<div class="amt-pl-col"></div>
 	</div>
 	<div class="amt-pl-center">
-		<img src="<?php echo esc_url( $logo_light ); ?>" alt="" class="amt-pl-logo" width="64" height="64" />
+		<img src="<?php echo esc_url( $logo_dark ); ?>" alt="" class="amt-pl-logo" width="64" height="64" />
 		<div class="amt-pl-brand">
 			<strong><?php echo esc_html( amt_get_option( 'company_name' ) ); ?></strong>
 			<span><?php echo esc_html( amt_get_option( 'company_sub' ) ); ?></span>
@@ -66,7 +66,7 @@ $show_pl_here = $pl_enabled && ( 'homepage' !== $pl_mode || is_front_page() );
 				<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php echo esc_attr( amt_get_option( 'company_full' ) ); ?>" class="brand-custom-logo" />
 			<?php else : ?>
 				<span class="brand-emblem brand-emblem--img">
-					<img src="<?php echo esc_url( $logo_light ); ?>" alt="<?php echo esc_attr( amt_get_option( 'company_full' ) ); ?> logo" width="36" height="36" />
+					<img src="<?php echo esc_url( $logo_dark ); ?>" alt="<?php echo esc_attr( amt_get_option( 'company_full' ) ); ?> logo" width="36" height="36" />
 				</span>
 				<span class="brand-text">
 					<strong><?php echo esc_html( amt_get_option( 'company_name' ) ); ?></strong>

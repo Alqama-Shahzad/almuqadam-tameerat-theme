@@ -110,9 +110,44 @@ function amt_enqueue_frontend_assets() {
 		file_exists( $pages_css ) ? filemtime( $pages_css ) : AMT_THEME_VERSION
 	);
 
-	// Dynamic accent color override from AMT Settings / Customizer
-	$accent = sanitize_hex_color( amt_get_option( 'accent_color', '#ea580c' ) ) ?: '#ea580c';
-	$custom_css = sprintf( ':root { --accent: %s; }', esc_attr( $accent ) );
+	// Dynamic Theme Color Preset CSS Variables (Amber / Navy / Forest)
+	$pal        = amt_get_active_palette();
+	$custom_css = sprintf(
+		':root {
+			--bg-light: %1$s;
+			--bg-surface: %2$s;
+			--bg-dark: %3$s;
+			--bg-dark-elevated: %4$s;
+			--footer-bg: %5$s;
+			--accent: %6$s;
+			--accent-hover: %7$s;
+			--accent-soft: %8$s;
+			--accent-secondary: %9$s;
+			--text-dark: %10$s;
+			--text-muted-dark: %11$s;
+			--hero-scrim-top: %12$s;
+			--hero-scrim-mid: %13$s;
+			--hero-scrim-bot: %14$s;
+			--cta-scrim-start: %15$s;
+			--cta-scrim-end: %16$s;
+		}',
+		esc_attr( $pal['bg_light'] ),
+		esc_attr( $pal['bg_surface'] ),
+		esc_attr( $pal['bg_dark'] ),
+		esc_attr( $pal['bg_dark_elevated'] ),
+		esc_attr( $pal['footer_bg'] ),
+		esc_attr( $pal['accent'] ),
+		esc_attr( $pal['accent_hover'] ),
+		esc_attr( $pal['accent_soft'] ),
+		esc_attr( $pal['accent_secondary'] ),
+		esc_attr( $pal['text_dark'] ),
+		esc_attr( $pal['text_muted_dark'] ),
+		esc_attr( $pal['hero_scrim_top'] ),
+		esc_attr( $pal['hero_scrim_mid'] ),
+		esc_attr( $pal['hero_scrim_bot'] ),
+		esc_attr( $pal['cta_scrim_start'] ),
+		esc_attr( $pal['cta_scrim_end'] )
+	);
 	wp_add_inline_style( 'amt-main-style', $custom_css );
 
 	$use_local = amt_is_feature_enabled( 'use_local_vendor_js' );

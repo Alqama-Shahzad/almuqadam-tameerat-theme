@@ -15,6 +15,12 @@ jQuery(function ($) {
     $state.text(this.checked ? 'Enabled' : 'Disabled');
   });
 
+  // Live theme color preset card selection (AMT Settings -> Branding & Colors)
+  $(document).on('change', '.amt-preset-card input[type="radio"]', function () {
+    $('.amt-preset-card').removeClass('is-selected');
+    $(this).closest('.amt-preset-card').addClass('is-selected');
+  });
+
   // PDF / Document Uploader (Company Profile PDF)
   $(document).on('click', '.amt-upload-file-btn', function (e) {
     e.preventDefault();

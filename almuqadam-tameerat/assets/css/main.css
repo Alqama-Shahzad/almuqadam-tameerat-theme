@@ -3,24 +3,34 @@
    ========================================================================== */
 
 :root {
-  /* Core Palette */
-  --bg-dark: #0e0e10;
-  --bg-dark-elevated: #16161a;
-  --bg-light: #f3f1ec;
+  /* Core Palette (Dynamic Defaults — overridden per active preset in inc/enqueue.php) */
+  --bg-dark: #15181e;
+  --bg-dark-elevated: #1e232c;
+  --footer-bg: #0f1217;
+  --bg-light: #f6f5f1;
+  --bg-surface: #eceae3;
   --bg-white: #ffffff;
   --accent: #ea580c;
-  --accent-hover: #f97316;
+  --accent-hover: #c2410c;
   --accent-soft: rgba(234, 88, 12, 0.12);
+  --accent-secondary: #1e293b;
+
+  /* Dynamic Hero & CTA Scrims */
+  --hero-scrim-top: rgba(15, 18, 24, 0.48);
+  --hero-scrim-mid: rgba(15, 18, 24, 0.24);
+  --hero-scrim-bot: rgba(15, 18, 24, 0.78);
+  --cta-scrim-start: rgba(18, 22, 29, 0.92);
+  --cta-scrim-end: rgba(18, 22, 29, 0.72);
 
   /* Text Colors */
-  --text-dark: #111113;
-  --text-muted-dark: #5c5b57;
-  --text-light: #f4f2ed;
-  --text-muted-light: #9e9d97;
+  --text-dark: #14171c;
+  --text-muted-dark: #545963;
+  --text-light: #f4f5f7;
+  --text-muted-light: #a6adb8;
 
   /* Borders & Surfaces */
-  --border-dark: rgba(255, 255, 255, 0.11);
-  --border-light: rgba(17, 17, 19, 0.11);
+  --border-dark: rgba(255, 255, 255, 0.13);
+  --border-light: rgba(17, 23, 34, 0.11);
 
   /* Typography */
   --font-display: 'Barlow Condensed', sans-serif;
@@ -48,7 +58,7 @@
 html {
   font-size: 16px;
   scroll-behavior: auto; /* Controlled by Lenis */
-  background: var(--bg-dark);
+  background: var(--bg-light);
   overflow-x: clip;
 }
 
@@ -165,13 +175,13 @@ body.js-anim .reveal-up.is-revealed {
   width: 100%;
   height: 3px;
   z-index: 1001;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(17, 23, 34, 0.08);
 }
 
 .scroll-progress-bar {
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, var(--accent), #fb923c);
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
   transform-origin: left center;
   transform: scaleX(0);
 }
@@ -199,8 +209,8 @@ html.amt-skip-preloader .amt-preloader {
 }
 
 .amt-pl-col {
-  background: var(--bg-dark);
-  border-right: 1px solid rgba(255, 255, 255, 0.045);
+  background: var(--bg-light);
+  border-right: 1px solid var(--border-light);
   will-change: transform;
 }
 
@@ -230,7 +240,7 @@ html.amt-skip-preloader .amt-preloader {
   flex-direction: column;
   align-items: center;
   gap: 0.2rem;
-  color: var(--text-light);
+  color: var(--text-dark);
 }
 
 .amt-pl-brand strong {
@@ -245,13 +255,13 @@ html.amt-skip-preloader .amt-preloader {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.22em;
-  color: var(--text-muted-light);
+  color: var(--text-muted-dark);
 }
 
 .amt-pl-bar-track {
   width: min(220px, 60vw);
   height: 2px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(17, 23, 34, 0.12);
   overflow: hidden;
   margin-top: 0.25rem;
 }
@@ -294,10 +304,10 @@ html.amt-skip-preloader .amt-preloader {
   gap: 1rem;
   padding: 0.52rem 0.65rem 0.52rem 1rem;
   border-radius: var(--radius-pill);
-  background: rgba(14, 14, 18, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: var(--text-light);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border-light);
+  color: var(--text-dark);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
 }
 
 .brand-logo {
@@ -356,6 +366,10 @@ html.amt-skip-preloader .amt-preloader {
   font-family: var(--font-mono);
   font-size: 0.58rem;
   letter-spacing: 0.12em;
+  color: var(--text-muted-dark);
+}
+
+.brand-logo--light .brand-text small {
   color: var(--text-muted-light);
 }
 
@@ -372,23 +386,23 @@ html.amt-skip-preloader .amt-preloader {
   border-radius: var(--radius-pill);
   font-size: 0.85rem;
   font-weight: 500;
-  color: rgba(244, 242, 237, 0.8);
+  color: var(--text-muted-dark);
   border: 1px solid transparent;
   transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 .nav-link:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-dark);
+  background: var(--bg-light);
 }
 
 .desktop-nav .current-menu-item > a,
 .desktop-nav .current_page_item > a,
 .desktop-nav .current-menu-ancestor > a,
 .desktop-nav .nav-link.is-active {
-  color: #fff;
-  background: rgba(234, 88, 12, 0.22);
-  border-color: rgba(234, 88, 12, 0.55);
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
   font-weight: 600;
 }
 
@@ -462,7 +476,8 @@ html.amt-skip-preloader .amt-preloader {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -472,7 +487,7 @@ html.amt-skip-preloader .amt-preloader {
 .mobile-menu-btn span {
   width: 18px;
   height: 1.5px;
-  background: #fff;
+  background: var(--text-dark);
   transition: transform 0.3s ease;
 }
 
@@ -575,8 +590,8 @@ html.amt-skip-preloader .amt-preloader {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(14, 14, 16, 0.74) 0%, rgba(14, 14, 16, 0.35) 45%, rgba(14, 14, 16, 0.92) 100%),
-    linear-gradient(90deg, rgba(14, 14, 16, 0.75) 0%, rgba(14, 14, 16, 0.2) 60%);
+    linear-gradient(180deg, var(--hero-scrim-top) 0%, var(--hero-scrim-mid) 45%, var(--hero-scrim-bot) 100%),
+    linear-gradient(90deg, var(--hero-scrim-top) 0%, rgba(15, 20, 28, 0.14) 65%);
 }
 
 .hero-grid-lines {
@@ -618,10 +633,11 @@ html.amt-skip-preloader .amt-preloader {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.45rem 0.9rem;
+  padding: 0.45rem 0.95rem;
   border-radius: var(--radius-pill);
-  background: rgba(16, 16, 20, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(15, 20, 28, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.1em;
@@ -680,75 +696,55 @@ html.amt-skip-preloader .amt-preloader {
   margin-top: 1.75rem;
 }
 
-/* Hero Floating Bento Cards (Ref 2 + Ref 4) */
-.hero-bento-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
-  gap: 1rem;
-  align-items: stretch;
-  margin-top: 0.5rem;
-}
-
-.hero-kpi-card {
-  padding: 1.15rem 1.35rem;
-  border-radius: var(--radius-md);
+/* Clean Hero Bottom Bar (No KPI Bento Cards — Unobstructed Architecture Photo) */
+.hero-bottom-bar {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.35rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
 }
 
-.hero-kpi-card--dark {
-  background: rgba(14, 14, 16, 0.9);
-  border: 1px solid rgba(234, 88, 12, 0.45);
+.hero-region-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(244, 245, 247, 0.85);
 }
 
-.hero-kpi-card--glass {
-  background: rgba(18, 18, 22, 0.84);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.kpi-value {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 3vw, 2.75rem);
-  font-weight: 800;
-  line-height: 1;
-  color: #fff;
-}
-
-.hero-kpi-card--dark .kpi-value {
+.hero-region-note .amt-icon {
   color: var(--accent);
 }
 
-.kpi-label {
-  font-size: 0.82rem;
-  color: rgba(244, 242, 237, 0.78);
-  line-height: 1.35;
-}
-
 .hero-scroll-indicator {
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  padding: 1rem 1.25rem;
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.04);
+  gap: 0.7rem;
+  padding: 0.5rem 1.05rem 0.5rem 0.55rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(15, 20, 28, 0.45);
+  color: #fff;
   transition: border-color 0.25s ease, background 0.25s ease;
 }
 
 .hero-scroll-indicator:hover {
   border-color: var(--accent);
-  background: rgba(234, 88, 12, 0.14);
+  background: var(--accent);
 }
 
 .scroll-circle {
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -756,15 +752,15 @@ html.amt-skip-preloader .amt-preloader {
 }
 
 .scroll-circle svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
 }
 
 .scroll-label {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.64rem;
   letter-spacing: 0.12em;
-  color: var(--text-muted-light);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 @keyframes bobDown {
@@ -1027,10 +1023,12 @@ html.amt-skip-preloader .amt-preloader {
   line-height: 1.3;
 }
 
-/* ==================== 04. SERVICES — DARK MATRIX + 01–04 PILLARS (Ref 1 + Ref 3) ==================== */
+/* ==================== 04. SERVICES — ARCHITECTURAL LIGHT MATRIX + 01–04 PILLARS ==================== */
 .services-section {
-  background: var(--bg-dark);
-  color: var(--text-light);
+  background: var(--bg-light);
+  color: var(--text-dark);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
   padding-block: clamp(4.5rem, 8vw, 8rem);
 }
 
@@ -1041,12 +1039,12 @@ html.amt-skip-preloader .amt-preloader {
   flex-wrap: wrap;
   gap: 1.5rem;
   padding-bottom: 2.5rem;
-  border-bottom: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-light);
 }
 
 .services-intro {
   max-width: 440px;
-  color: var(--text-muted-light);
+  color: var(--text-muted-dark);
   font-size: 0.98rem;
 }
 
@@ -1061,6 +1059,7 @@ html.amt-skip-preloader .amt-preloader {
 .services-list {
   display: flex;
   flex-direction: column;
+  gap: 0.5rem;
   min-width: 0;
 }
 
@@ -1074,33 +1073,37 @@ html.amt-skip-preloader .amt-preloader {
 }
 
 .service-row {
-  padding: 1.6rem 1.25rem;
-  border-bottom: 1px solid var(--border-dark);
+  padding: 1.5rem 1.35rem;
+  border: 1px solid transparent;
+  border-bottom-color: var(--border-light);
   cursor: pointer;
   border-radius: var(--radius-md);
-  transition: background 0.28s ease, border-color 0.28s ease;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .service-row:hover,
 .service-row.is-active {
-  background: rgba(255, 255, 255, 0.045);
+  background: var(--bg-white);
+  border-color: var(--border-light);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
 }
 
 .service-row-top {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.1rem;
 }
 
 .service-num {
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  color: var(--text-muted-light);
+  color: var(--text-muted-dark);
   transition: color 0.25s ease;
 }
 
 .service-row.is-active .service-num {
   color: var(--accent);
+  font-weight: 600;
 }
 
 .service-name {
@@ -1109,12 +1112,13 @@ html.amt-skip-preloader .amt-preloader {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.01em;
+  color: var(--text-dark);
   flex: 1;
 }
 
 .service-arrow {
   font-size: 1.35rem;
-  color: var(--text-muted-light);
+  color: var(--text-muted-dark);
   transition: transform 0.25s var(--ease-out-expo), color 0.25s ease;
 }
 
@@ -1127,7 +1131,7 @@ html.amt-skip-preloader .amt-preloader {
 .service-desc {
   margin-top: 0.75rem;
   padding-left: 2.45rem;
-  color: var(--text-muted-light);
+  color: var(--text-muted-dark);
   font-size: 0.94rem;
   max-width: 540px;
 }
@@ -1145,8 +1149,13 @@ html.amt-skip-preloader .amt-preloader {
   font-size: 0.7rem;
   padding: 0.3rem 0.65rem;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-dark);
-  color: rgba(244, 242, 237, 0.78);
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  color: var(--text-dark);
+}
+
+.service-row.is-active .service-tags span {
+  background: var(--bg-light);
 }
 
 .about-visual-col,
@@ -1161,8 +1170,9 @@ html.amt-skip-preloader .amt-preloader {
   border-radius: var(--radius-lg);
   overflow: hidden;
   aspect-ratio: 4 / 3.3;
-  background: var(--bg-dark-elevated);
-  border: 1px solid var(--border-dark);
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
 }
 
 .service-preview-img {
@@ -1187,11 +1197,17 @@ html.amt-skip-preloader .amt-preloader {
   bottom: 1rem;
   padding: 0.9rem 1.15rem;
   border-radius: var(--radius-md);
-  background: rgba(14, 14, 16, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--border-light);
+  color: var(--text-dark);
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
+}
+
+.service-preview-caption .mono-label {
+  color: var(--accent);
 }
 
 .service-preview-caption strong {
@@ -1199,9 +1215,10 @@ html.amt-skip-preloader .amt-preloader {
   font-size: 1.4rem;
   text-transform: uppercase;
   letter-spacing: 0.02em;
+  color: var(--text-dark);
 }
 
-/* Signature 01-04 Stepped Color Blocks (Direct nod to Ref 1) */
+/* Signature 01-04 Stepped Color Blocks (Light Architectural Edition) */
 .stepped-pillars {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1216,31 +1233,34 @@ html.amt-skip-preloader .amt-preloader {
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-start;
-  background: #202026;
-  color: #fff;
-  border: 1px solid var(--border-dark);
-  transition: transform 0.3s var(--ease-out-expo), border-color 0.25s ease;
+  background: var(--bg-white);
+  color: var(--text-dark);
+  border: 1px solid var(--border-light);
+  transition: transform 0.3s var(--ease-out-expo), border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .pillar-bar--light {
-  background: var(--bg-light);
+  background: var(--bg-surface);
   color: var(--text-dark);
+  border-color: var(--border-light);
 }
 
 .pillar-bar--orange {
   background: var(--accent);
   color: #fff;
+  border-color: var(--accent);
 }
 
 .pillar-bar--dark {
-  background: #060608;
+  background: var(--bg-dark);
   color: #fff;
+  border-color: var(--bg-dark);
 }
 
 .pillar-bar.is-active {
-  transform: translateY(-8px);
+  transform: translateY(-6px);
   border-color: var(--accent);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
 }
 
 .pillar-num {
@@ -1312,11 +1332,11 @@ html.amt-skip-preloader .amt-preloader {
   grid-template-columns: 0.95fr 1.05fr;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: var(--bg-dark);
-  color: var(--text-light);
+  background: var(--bg-white);
+  color: var(--text-dark);
   min-height: 430px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 4px 14px rgba(14, 14, 16, 0.14);
+  border: 1px solid var(--border-light);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
 }
 
 @media (min-width: 960px) {
@@ -1354,7 +1374,7 @@ html.amt-skip-preloader .amt-preloader {
 }
 
 .project-detail-link:hover {
-  color: #fff;
+  color: var(--text-dark);
   gap: 0.6rem;
 }
 
@@ -1395,7 +1415,7 @@ html.amt-skip-preloader .amt-preloader {
 }
 
 .project-summary {
-  color: var(--text-muted-light);
+  color: var(--text-muted-dark);
   font-size: 0.96rem;
   max-width: 480px;
 }
@@ -1411,8 +1431,9 @@ html.amt-skip-preloader .amt-preloader {
   font-size: 0.7rem;
   padding: 0.35rem 0.75rem;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-dark);
-  color: #fff;
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
+  color: var(--text-dark);
 }
 
 .project-card-media {
@@ -1659,8 +1680,10 @@ html.amt-skip-preloader .amt-preloader {
 }
 
 .hse-panel {
-  background: var(--bg-dark);
-  color: var(--text-light);
+  background: var(--bg-light);
+  color: var(--text-dark);
+  border: 1px solid var(--border-light);
+  border-top: 3px solid var(--accent);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1754,7 +1777,7 @@ html.amt-skip-preloader .amt-preloader {
 }
 
 .hse-panel p {
-  color: var(--text-muted-light);
+  color: var(--text-muted-dark);
   font-size: 0.96rem;
 }
 
@@ -1767,11 +1790,12 @@ html.amt-skip-preloader .amt-preloader {
 .hse-badges span {
   font-family: var(--font-mono);
   font-size: 0.7rem;
+  font-weight: 600;
   padding: 0.4rem 0.8rem;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(234, 88, 12, 0.45);
-  color: #fff;
-  background: rgba(234, 88, 12, 0.14);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background: var(--bg-white);
 }
 
 /* ==================== 09. ARCHITECTURAL SPLIT CTA BANNER ==================== */
@@ -1799,9 +1823,8 @@ html.amt-skip-preloader .amt-preloader {
   inset: 0;
   background: linear-gradient(
     105deg,
-    rgba(12, 12, 15, 0.94) 0%,
-    rgba(12, 12, 15, 0.85) 54%,
-    rgba(12, 12, 15, 0.72) 100%
+    var(--cta-scrim-start) 0%,
+    var(--cta-scrim-end) 100%
   );
 }
 
@@ -1845,15 +1868,15 @@ html.amt-skip-preloader .amt-preloader {
 }
 
 .cta-desk-card {
-  background: rgba(16, 16, 20, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--bg-dark);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-top: 3px solid var(--accent);
   border-radius: var(--radius-lg);
   padding: clamp(1.5rem, 3vw, 2.25rem);
   display: flex;
   flex-direction: column;
   gap: 1.35rem;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32);
   min-width: 0;
 }
 
@@ -1922,7 +1945,7 @@ html.amt-skip-preloader .amt-preloader {
 /* ==================== 10. ARCHITECTURAL WATERMARK FOOTER ==================== */
 .site-footer {
   position: relative;
-  background: #08080a;
+  background: var(--footer-bg);
   color: var(--text-light);
   padding-top: clamp(4rem, 7vw, 6rem);
   overflow: hidden;
@@ -2172,10 +2195,6 @@ html.amt-skip-preloader .amt-preloader {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .hero-bento-row {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .clients-editorial-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -2232,15 +2251,16 @@ html.amt-skip-preloader .amt-preloader {
     width: 100%;
   }
 
-  .hero-bento-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
+  .hero-bottom-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+    margin-top: 1.25rem;
   }
 
   .hero-scroll-indicator {
-    grid-column: span 2;
-    flex-direction: row;
-    padding: 0.75rem 1rem;
+    width: 100%;
+    justify-content: center;
   }
 
   .clients-editorial-grid {

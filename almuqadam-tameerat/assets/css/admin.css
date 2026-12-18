@@ -221,9 +221,91 @@
   line-height: 1;
 }
 
+/* Theme Color Preset Swatch Cards */
+.amt-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 22px;
+}
+
+.amt-preset-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #f9fafb;
+  border: 2px solid #dcdcde;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease, background 0.2s ease;
+}
+
+.amt-preset-card:hover {
+  border-color: #8c8f94;
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+.amt-preset-card.is-selected {
+  border-color: #ea580c;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+}
+
+.amt-preset-card.is-selected::after {
+  content: 'ACTIVE';
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ea580c;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.amt-preset-card input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.amt-preset-swatches {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.amt-swatch-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25);
+}
+
+.amt-preset-card strong {
+  font-size: 14px;
+  color: #1d2327;
+  line-height: 1.3;
+}
+
+.amt-preset-card p {
+  margin: 0;
+  font-size: 12px;
+  color: #50575e;
+  line-height: 1.45;
+}
+
 @media (max-width: 782px) {
   .amt-opt-row,
-  .amt-meta-grid {
+  .amt-meta-grid,
+  .amt-preset-grid {
     grid-template-columns: 1fr;
   }
 }

@@ -51,24 +51,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</div>
 		</div>
 
-		<div class="hero-bento-row">
-			<div class="hero-kpi-card hero-kpi-card--dark hero-fade">
-				<div class="kpi-value" data-count="<?php echo esc_attr( amt_get_option( 'hero_kpi_1_val' ) ); ?>" data-suffix="<?php echo esc_attr( amt_get_option( 'hero_kpi_1_suffix' ) ); ?>">
-					<?php echo esc_html( amt_get_option( 'hero_kpi_1_val' ) . amt_get_option( 'hero_kpi_1_suffix' ) ); ?>
-				</div>
-				<div class="kpi-label"><?php echo esc_html( amt_get_option( 'hero_kpi_1_label' ) ); ?></div>
+		<div class="hero-bottom-bar hero-fade">
+			<div class="hero-region-note">
+				<?php echo amt_icon( 'map-pin', 'amt-icon amt-icon--xs' ); ?>
+				<span><?php echo esc_html( amt_get_option( 'service_regions' ) ); ?></span>
 			</div>
-			<div class="hero-kpi-card hero-kpi-card--glass hero-fade">
-				<div class="kpi-value" data-count="<?php echo esc_attr( amt_get_option( 'hero_kpi_2_val' ) ); ?>" data-suffix="<?php echo esc_attr( amt_get_option( 'hero_kpi_2_suffix' ) ); ?>">
-					<?php echo esc_html( amt_get_option( 'hero_kpi_2_val' ) . amt_get_option( 'hero_kpi_2_suffix' ) ); ?>
-				</div>
-				<div class="kpi-label"><?php echo esc_html( amt_get_option( 'hero_kpi_2_label' ) ); ?></div>
-			</div>
-			<div class="hero-kpi-card hero-kpi-card--glass hero-fade">
-				<div class="kpi-value"><?php echo esc_html( amt_get_option( 'hero_kpi_3_val' ) ); ?></div>
-				<div class="kpi-label"><?php echo esc_html( amt_get_option( 'hero_kpi_3_label' ) ); ?></div>
-			</div>
-			<a href="#about" class="hero-scroll-indicator hero-fade" aria-label="<?php esc_attr_e( 'Scroll down to explore', 'almuqadam-tameerat' ); ?>">
+			<a href="#about" class="hero-scroll-indicator" aria-label="<?php esc_attr_e( 'Scroll down to explore', 'almuqadam-tameerat' ); ?>">
 				<span class="scroll-circle">
 					<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
 						<path d="M12 5V19M12 19L6 13M12 19L18 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>

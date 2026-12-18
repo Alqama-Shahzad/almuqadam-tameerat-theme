@@ -9,9 +9,109 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AMT_THEME_VERSION', '1.2.3' );
+define( 'AMT_THEME_VERSION', '1.3.0' );
 define( 'AMT_THEME_DIR', get_template_directory() );
 define( 'AMT_THEME_URI', get_template_directory_uri() );
+
+/**
+ * 3 Built-in Corporate Theme Color Presets (Option 2 Balanced Light Hybrid)
+ */
+function amt_get_color_presets() {
+	return array(
+		'amber'  => array(
+			'label'            => 'Industrial Amber & Warm Stone',
+			'desc'             => 'Crisp white & warm alabaster surfaces with signal construction orange accents and refined slate anchors.',
+			'swatches'         => array( '#F6F5F1', '#FFFFFF', '#EA580C', '#15181E' ),
+			'bg_light'         => '#f6f5f1',
+			'bg_surface'       => '#eceae4',
+			'bg_dark'          => '#15181e',
+			'bg_dark_elevated' => '#1e222b',
+			'footer_bg'        => '#0f1217',
+			'accent'           => '#ea580c',
+			'accent_hover'     => '#c2410c',
+			'accent_soft'      => 'rgba(234, 88, 12, 0.12)',
+			'accent_secondary' => '#ea580c',
+			'text_dark'        => '#14161a',
+			'text_muted_dark'  => '#585a60',
+			'hero_scrim_top'   => 'rgba(21, 24, 30, 0.52)',
+			'hero_scrim_mid'   => 'rgba(21, 24, 30, 0.30)',
+			'hero_scrim_bot'   => 'rgba(21, 24, 30, 0.78)',
+			'cta_scrim_start'  => 'rgba(21, 24, 30, 0.90)',
+			'cta_scrim_end'    => 'rgba(21, 24, 30, 0.68)',
+		),
+		'navy'   => array(
+			'label'            => 'Sovereign Navy & Architectural Brass',
+			'desc'             => 'Daylight mist & pure white surfaces paired with defense-grade royal navy anchors and brushed brass accents.',
+			'swatches'         => array( '#F3F6FA', '#FFFFFF', '#B8862B', '#0F223D' ),
+			'bg_light'         => '#f3f6fa',
+			'bg_surface'       => '#e6ecf4',
+			'bg_dark'          => '#0f223d',
+			'bg_dark_elevated' => '#173054',
+			'footer_bg'        => '#091527',
+			'accent'           => '#b8862b',
+			'accent_hover'     => '#9a6e1e',
+			'accent_soft'      => 'rgba(184, 134, 43, 0.14)',
+			'accent_secondary' => '#1c4276',
+			'text_dark'        => '#0e1b2e',
+			'text_muted_dark'  => '#4e5d73',
+			'hero_scrim_top'   => 'rgba(15, 34, 61, 0.56)',
+			'hero_scrim_mid'   => 'rgba(15, 34, 61, 0.34)',
+			'hero_scrim_bot'   => 'rgba(15, 34, 61, 0.82)',
+			'cta_scrim_start'  => 'rgba(15, 34, 61, 0.92)',
+			'cta_scrim_end'    => 'rgba(15, 34, 61, 0.72)',
+		),
+		'forest' => array(
+			'label'            => 'Margalla Forest & Terracotta',
+			'desc'             => 'Limestone ivory surfaces with deep Islamabad pine-green authority and subtle warm terracotta highlights.',
+			'swatches'         => array( '#F4F6F3', '#FFFFFF', '#14533C', '#C26D3A' ),
+			'bg_light'         => '#f4f6f3',
+			'bg_surface'       => '#e7ece7',
+			'bg_dark'          => '#10241d',
+			'bg_dark_elevated' => '#18342a',
+			'footer_bg'        => '#091712',
+			'accent'           => '#14533c',
+			'accent_hover'     => '#0e3d2c',
+			'accent_soft'      => 'rgba(20, 83, 60, 0.12)',
+			'accent_secondary' => '#c26d3a',
+			'text_dark'        => '#111f1a',
+			'text_muted_dark'  => '#4f6059',
+			'hero_scrim_top'   => 'rgba(16, 36, 29, 0.54)',
+			'hero_scrim_mid'   => 'rgba(16, 36, 29, 0.32)',
+			'hero_scrim_bot'   => 'rgba(16, 36, 29, 0.80)',
+			'cta_scrim_start'  => 'rgba(16, 36, 29, 0.91)',
+			'cta_scrim_end'    => 'rgba(16, 36, 29, 0.70)',
+		),
+	);
+}
+
+/**
+ * Return active color palette token map (with optional custom accent override).
+ */
+function amt_get_active_palette() {
+	$presets = amt_get_color_presets();
+	$slug    = amt_get_option( 'color_preset', 'amber' );
+	$palette = isset( $presets[ $slug ] ) ? $presets[ $slug ] : $presets['amber'];
+
+	if ( amt_is_feature_enabled( 'use_custom_accent' ) ) {
+		$custom_hex = sanitize_hex_color( amt_get_option( 'accent_color', '' ) );
+		if ( $custom_hex ) {
+			$palette['accent']       = $custom_hex;
+			$palette['accent_hover'] = $custom_hex;
+		}
+	}
+
+	return $palette;
+}
+
+/**
+ * Append active palette class to body_class().
+ */
+function amt_palette_body_class( $classes ) {
+	$slug      = sanitize_key( amt_get_option( 'color_preset', 'amber' ) );
+	$classes[] = 'amt-preset-' . ( $slug ?: 'amber' );
+	return $classes;
+}
+add_filter( 'body_class', 'amt_palette_body_class' );
 
 /**
  * Default theme options — ensures the entire site renders with complete
@@ -26,6 +126,8 @@ function amt_get_default_options() {
 		'company_sub'          => 'TAMEERAT (PVT) LTD',
 		'company_full'         => 'Al-Muqadam Tameerat (Pvt) Ltd',
 		'tagline'              => 'We Build. We Serve.',
+		'color_preset'         => 'amber',
+		'use_custom_accent'    => '0',
 		'accent_color'         => '#ea580c',
 		'header_cta_text'      => 'Request Quote',
 		'footer_tagline'       => 'We Build. We Serve. Delivering residential, commercial, institutional, and civil infrastructure across Islamabad, Rawalpindi & Pakistan.',
